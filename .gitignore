@@ -25,3 +25,5 @@ data/*.db
 ## Pessoal
 style.txt
 notes.md
+log/
+test/
