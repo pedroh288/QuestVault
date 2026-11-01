@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Configurações e segredos
+.env
+.env.*
+
+# Banco de dados local
+data/
+data/*.db
+
+# Arquivos temporários
+*.tmp
+*.log
+
+# Editores
+.vscode/
+.idea/
+
+## Pessoal
+style.txt
+notes.md
