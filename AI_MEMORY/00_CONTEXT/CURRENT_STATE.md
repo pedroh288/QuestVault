@@ -1,7 +1,7 @@
 ---
 tipo: estado-atual
 status: verified
-atualizado_em: "2026-12-29 23:30 -03:00"
+atualizado_em: "2026-12-30 -03:00"
 responsavel: "@pedroh288"
 ---
 # Estado atual
@@ -14,7 +14,8 @@ Em desenvolvimento, sem versão lançada. O escopo inicial funciona no terminal 
 ## Implementado
 - Matérias, conteúdos e questões; resolução e correção; classificação de erros; quizzes e simulados, com interrupção e retomada; histórico e desempenho básico.
 - Banco na versão 1, com migração (`database/connection.py`).
-- 30 testes automatizados em `tests/`, aprovados em 2026-12-29.
+- Interface em Textual, com conversa, painel de opções e atalhos (ADR-005).
+- 36 testes automatizados em `tests/`, aprovados em 2026-12-30.
 - Situação de cada requisito: [RASTREABILIDADE.md](../../docs/requisitos/RASTREABILIDADE.md#2-situação-da-implementação).
 
 ## Em desenvolvimento
@@ -28,7 +29,7 @@ Em desenvolvimento, sem versão lançada. O escopo inicial funciona no terminal 
 - Nenhum bug conhecido. Ver [KNOWN_ISSUES.md](../01_WORKFLOW/KNOWN_ISSUES.md).
 
 ## Última atividade relevante
-2026-12-29: implementação do escopo inicial. Ver LOG-002 em [DEVELOPMENT_LOG.md](../../docs/DEVELOPMENT_LOG.md).
+2026-12-30: nova interface de terminal. Ver LOG-003 em [DEVELOPMENT_LOG.md](../../docs/DEVELOPMENT_LOG.md).
 
 ## Próxima tarefa prioritária
 - Tarefa: usar o sistema com questões reais e responder às decisões com comportamento provisório.

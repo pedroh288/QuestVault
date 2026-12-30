@@ -18,7 +18,7 @@ Estas regras são independentes de fornecedor e prevalecem sobre complementos es
 1. Desenvolva só o que o responsável pedir. Não acrescente dependências nem itens futuros sem autorização, e nunca altere dados reais em `data/` sem pedido e cópia de segurança.
 2. Antes de planejar uma funcionalidade, leia seus requisitos, regras e casos de uso em `docs/requisitos/`. Se ela depender de uma decisão pendente (`DP-XX`), pergunte ao responsável; não escolha por ele.
 3. Respeite as classificações Confirmada, Existente, Proposta, Hipótese, Pendente e Futura, definidas em `docs/requisitos/VISAO_GERAL.md`. Só o responsável muda uma proposta para confirmada.
-4. Código e documentação devem concordar. Ao encontrar divergência, registre em `01_WORKFLOW/KNOWN_ISSUES.md` e corrija o lado errado; se não estiver claro qual é, pergunte. Execute `python -m unittest` antes de concluir.
+4. Código e documentação devem concordar. Ao encontrar divergência, registre em `01_WORKFLOW/KNOWN_ISSUES.md` e corrija o lado errado; se não estiver claro qual é, pergunte. Execute `.venv/bin/python -m unittest` antes de concluir.
 5. Ao mudar um requisito, regra ou caso de uso, atualize a matriz de rastreabilidade e os diagramas afetados, na fonte `.puml` e no SVG.
 6. Não copie funcionalidades do DEKU_IA.
 7. Siga as mensagens de commit descritas em `00_CONTEXT/CONVENTIONS.md`. Nunca faça push sem autorização.

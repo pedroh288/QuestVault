@@ -1,7 +1,7 @@
 ---
 tipo: convencoes
 status: verified
-atualizado_em: "2026-12-29"
+atualizado_em: "2026-12-30"
 ---
 # Convenções
 
@@ -12,7 +12,7 @@ atualizado_em: "2026-12-29"
 - Datas: `AAAA-MM-DD`.
 - Commits: Commitizen, no formato `tipo(arquivo ou pasta/): descrição em português`. A descrição começa com um substantivo, em minúscula e sem ponto final, como "adição de" ou "atualização de"; o corpo explica a mudança em uma ou duas frases. Um commit por unidade lógica.
 - Branch: commits direto na `master`; criar outra só a pedido do responsável.
-- Testes: `python -m unittest`; cada regra nova ou corrigida tem teste, sempre em banco temporário.
+- Testes: `.venv/bin/python -m unittest`; cada regra nova ou corrigida tem teste, sempre em banco temporário.
 - Push: somente com autorização explícita do responsável.
 - Changelog: mudanças entram em "Não lançado"; versões seguem o versionamento semântico e só são criadas pelo responsável.
 - Formatação e lint: não definidos; seguir o estilo dos arquivos existentes.

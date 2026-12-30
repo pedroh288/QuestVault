@@ -1,7 +1,7 @@
 ---
 tipo: tarefas
 status: proposed
-atualizado_em: "2026-12-29"
+atualizado_em: "2026-12-30"
 ---
 # Tarefas
 
@@ -16,6 +16,7 @@ atualizado_em: "2026-12-29"
 - Nenhuma.
 
 ## Concluídas recentemente
+- [x] [TASK-009] Nova interface de terminal — 2026-12-30 — registro: LOG-003
 - [x] [TASK-007] Escopo inicial no terminal, com testes — 2026-12-29 — registro: LOG-002
 - [x] [TASK-006] Migração do banco para a versão 1 — 2026-12-29 — registro: LOG-002
 - [x] [TASK-005] `README.md` da raiz — 2026-12-29
