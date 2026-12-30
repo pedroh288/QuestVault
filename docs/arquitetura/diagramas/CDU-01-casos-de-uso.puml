@@ -1,0 +1,47 @@
+@startuml CDU-01-casos-de-uso
+!include _estilo.iuml
+title CDU-01 — Casos de uso do QuestVault (escopo inicial planejado)
+left to right direction
+
+actor "Usuário" as U
+
+rectangle "QuestVault" {
+  usecase "UC-01\nOrganizar matérias\ne conteúdos" as UC01
+  usecase "UC-02\nCadastrar questão" as UC02
+  usecase "UC-03\nGerenciar questões" as UC03
+  usecase "UC-04\nResolver questão" as UC04
+  usecase "UC-08\nCriar quiz" as UC08
+  usecase "UC-09\nRealizar quiz" as UC09
+  usecase "UC-10\nCriar simulado" as UC10
+  usecase "UC-11\nRealizar simulado" as UC11
+  usecase "UC-07\nConsultar histórico" as UC07
+  usecase "UC-12\nConsultar desempenho" as UC12
+  usecase "UC-05\nRegistrar tentativa" as UC05
+  usecase "UC-06\nClassificar erro" as UC06
+}
+
+U -- UC01
+U -- UC02
+U -- UC03
+U -- UC04
+U -- UC08
+U -- UC09
+U -- UC10
+U -- UC11
+U -- UC07
+U -- UC12
+
+UC04 ..> UC05 : <<include>>
+UC09 ..> UC05 : <<include>>
+UC11 ..> UC05 : <<include>>
+UC04 <.. UC06 : <<extend>>
+UC09 <.. UC06 : <<extend>>
+UC11 <.. UC06 : <<extend>>
+UC07 <.. UC06 : <<extend>>
+
+note right of UC06
+  Condição dos «extend»:
+  há tentativa incorreta e o
+  usuário decide classificá-la.
+end note
+@enduml

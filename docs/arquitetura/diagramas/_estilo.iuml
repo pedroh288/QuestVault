@@ -1,0 +1,26 @@
+' Estilo comum dos diagramas do QuestVault. Não é um diagrama: é incluído pelos demais.
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+skinparam defaultFontSize 13
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #37474F
+skinparam roundCorner 8
+skinparam NoteBackgroundColor #FFF8E1
+skinparam NoteBorderColor #B28704
+skinparam ActorBackgroundColor #E3F2FD
+skinparam ActorBorderColor #1565C0
+skinparam UsecaseBackgroundColor #E3F2FD
+skinparam UsecaseBorderColor #1565C0
+skinparam ClassBackgroundColor #E3F2FD
+skinparam ClassBorderColor #1565C0
+skinparam ActivityBackgroundColor #E3F2FD
+skinparam ActivityBorderColor #1565C0
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #1565C0
+skinparam StateBackgroundColor #E3F2FD
+skinparam StateBorderColor #1565C0
+skinparam ParticipantBackgroundColor #E3F2FD
+skinparam ParticipantBorderColor #1565C0
+skinparam DatabaseBackgroundColor #E3F2FD
+skinparam DatabaseBorderColor #1565C0
+skinparam SequenceLifeLineBorderColor #78909C
