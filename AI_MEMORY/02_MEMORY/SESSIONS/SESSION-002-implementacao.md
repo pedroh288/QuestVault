@@ -12,7 +12,7 @@ modelo: "Claude Opus 5.6"
 Dar continuidade ao projeto, a pedido do responsável, seguindo a memória e a documentação.
 
 ## Contexto consultado
-- Memória, requisitos, regras, casos de uso e código, sobre o commit `f85f8e2`.
+- Memória, requisitos, regras, casos de uso e código, sobre o commit `22fb434`.
 
 ## Atividades realizadas
 - Banco na versão 1, serviços, interface de terminal e testes.

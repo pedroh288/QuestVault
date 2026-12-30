@@ -43,7 +43,7 @@
 | Responsável | Claude Code, a pedido de @pedroh288 |
 | Categoria | Desenvolvimento |
 | Estado | Concluído; aguarda revisão humana |
-| Commit relacionado | Commits de 2026-12-30 posteriores a `de38619` |
+| Commit relacionado | Commits de 2026-12-30 posteriores a `407e32b` |
 | Issue relacionada | Nenhuma |
 
 ### 1. Objetivo
@@ -81,7 +81,7 @@ Aceitar `/ajuda`, `/status` e `/versão` e reunir sugestões de novos comandos.
 | Responsável | Claude Code, a pedido de @pedroh288 |
 | Categoria | Desenvolvimento |
 | Estado | Concluído; aguarda revisão humana |
-| Commit relacionado | Commits de 2026-12-30 posteriores a `19a1aeb` |
+| Commit relacionado | Commits de 2026-12-30 posteriores a `d3caff3` |
 | Issue relacionada | Nenhuma |
 
 ### 1. Objetivo
@@ -96,7 +96,7 @@ Melhorar a interface de terminal, sem mudar funcionalidades.
 | `interface/`, `main.py` | Modificado | Telas assíncronas, sem `input` nem `print` |
 | `requirements.txt` | Criado | Textual, autorizado pelo responsável (ADR-005) |
 | `tests/test_interface.py` | Modificado | Testes no terminal simulado e 6 novos |
-| `main.py`, `tests/test_versao.py`, `CHANGELOG.md` | Modificado | Versionamento semântico, com as versões 0.1.0 (`19a1aeb`) e 0.2.0 |
+| `main.py`, `tests/test_versao.py`, `CHANGELOG.md` | Modificado | Versionamento semântico, com as versões 0.1.0 (`d3caff3`) e 0.2.0 |
 
 `services/`, `database/` e os dados não foram alterados.
 
@@ -123,7 +123,7 @@ Melhorar a interface de terminal, sem mudar funcionalidades.
 | Responsável | Claude Code, a pedido de @pedroh288 |
 | Categoria | Desenvolvimento |
 | Estado | Concluído; aguarda revisão humana |
-| Commit relacionado | Commits de 2026-12-29 posteriores a `301b068` |
+| Commit relacionado | Commits de 2026-12-29 posteriores a `2b6c71d` |
 | Issue relacionada | Nenhuma |
 
 ### 1. Objetivo
