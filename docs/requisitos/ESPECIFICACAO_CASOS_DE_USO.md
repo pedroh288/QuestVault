@@ -4,12 +4,12 @@
 |---|---|
 | Identificador | DOC-004 |
 | Data | 2026-12-29 |
-| Versão do documento | 1.0.0 |
+| Versão do documento | 1.1.0 |
 | Responsável | @pedroh288 |
 | Estado | Proposto; aguarda revisão humana |
 | Fontes | [Requisitos](REQUISITOS.md), [Regras de negócio](REGRAS_DE_NEGOCIO.md) |
 
-O ator de todos os casos é o **Usuário**. O diagrama está em [Casos de uso](../arquitetura/diagramas/CASOS_DE_USO.md). Todos os casos são planejados; nenhum está disponível.
+O ator de todos os casos é o **Usuário**. O diagrama está em [Casos de uso](../arquitetura/diagramas/CASOS_DE_USO.md). Todos estão implementados no terminal, com os limites indicados na [matriz de rastreabilidade](RASTREABILIDADE.md#2-situação-da-implementação).
 
 ## UC-01 — Organizar matérias e conteúdos
 
@@ -57,7 +57,7 @@ O ator de todos os casos é o **Usuário**. O diagrama está em [Casos de uso](.
 - **Alternativas:**
   - 2a. Nenhuma questão encontrada: o sistema informa.
   - 5a. Exclusão de questão em uso: o sistema recusa e explica o motivo (RN-015).
-  - 5b. Edição de questão com histórico: comportamento pendente (DP-08).
+  - 5b. Edição de questão em uso: o sistema recusa, até a decisão da DP-08.
 - **Pós-condição:** acervo atualizado ou inalterado.
 - **Referências:** RF-005, RF-006; RN-015; EST-01.
 
@@ -210,3 +210,4 @@ A seleção de questões é um passo comum de UC-08 e UC-10. Não virou caso de 
 | Versão | Data | Alteração |
 |---|---|---|
 | 1.0.0 | 2026-12-29 | Criação do documento. |
+| 1.1.0 | 2026-12-29 | Situação dos casos e edição de questões em uso. |

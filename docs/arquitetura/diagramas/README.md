@@ -1,6 +1,6 @@
 # Diagramas
 
-Diagramas UML do modelo **planejado** do QuestVault. Cada um tem a fonte editável em PlantUML (`.puml`) e a exportação em SVG, com o mesmo nome.
+Diagramas UML do QuestVault. Cada um tem a fonte editável em PlantUML (`.puml`) e a exportação em SVG, com o mesmo nome.
 
 | ID | Documento | Diagramas |
 |---|---|---|

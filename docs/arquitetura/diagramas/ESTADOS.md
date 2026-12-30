@@ -5,7 +5,7 @@
 | Identificador | DIAG-005 |
 | Data | 2026-12-29 |
 | Versão do documento | 1.0.0 |
-| Versão representada | Planejamento; nenhuma versão lançada |
+| Versão representada | Em desenvolvimento; nenhuma versão lançada |
 | Estado | Proposto; aguarda revisão humana |
 | Fontes | [Regras de negócio](../../requisitos/REGRAS_DE_NEGOCIO.md), [Modelo de dados](../MODELO_DE_DADOS.md) |
 

@@ -47,7 +47,7 @@ Análise feita ao documentar, posterior à decisão:
 
 ## 7. Plano de Implementação
 
-Não faz parte da fase de documentação. Antes de iniciar, resolver as [decisões pendentes](../requisitos/DECISOES_PENDENTES.md).
+Implementado só com a biblioteca padrão do Python.
 
 ## 8. Referências
 

@@ -4,12 +4,12 @@
 |---|---|
 | Identificador | DOC-003 |
 | Data | 2026-12-29 |
-| Versão do documento | 1.0.0 |
+| Versão do documento | 1.1.0 |
 | Responsável | @pedroh288 |
 | Estado | Proposto; aguarda revisão humana |
 | Fontes | Definições do responsável em 2026-12-29, `database/schema.sql` |
 
-As classificações estão definidas na [Visão geral](VISAO_GERAL.md#4-como-ler-o-estado-das-informações). "Existente" indica uma regra que o esquema ou o código já aplica.
+As classificações estão definidas na [Visão geral](VISAO_GERAL.md#4-como-ler-o-estado-das-informações). "Existente" indica uma regra que o código aplicava antes do planejamento. Todas as regras desta lista estão implementadas; as marcadas como "Proposta" ainda aguardam a confirmação do responsável e podem mudar.
 
 ## 1. Organização
 
@@ -24,9 +24,9 @@ As classificações estão definidas na [Visão geral](VISAO_GERAL.md#4-como-ler
 | ID | Regra | Classificação |
 |---|---|---|
 | RN-004 | Conteúdo, enunciado, dificuldade e tipo são obrigatórios. Resolução, fonte, prova, ano e especificação são opcionais. | Existente |
-| RN-005 | A dificuldade usa cinco níveis: 1 muito fácil, 2 fácil, 3 médio, 4 difícil e 5 muito difícil. | Confirmada; o esquema ainda aceita só 1 a 3 (DP-01) |
+| RN-005 | A dificuldade usa cinco níveis: 1 muito fácil, 2 fácil, 3 médio, 4 difícil e 5 muito difícil. | Confirmada |
 | RN-006 | O tipo é múltipla escolha ou verdadeiro ou falso. Discursiva é evolução futura. | Confirmada |
-| RN-007 | Uma questão objetiva tem ao menos duas alternativas e exatamente uma correta, que é o gabarito. | Proposta (DP-05) |
+| RN-007 | Uma questão objetiva tem ao menos duas alternativas e exatamente uma correta, que é o gabarito. Em verdadeiro ou falso, as alternativas são V e F. | Confirmada (DP-05) |
 | RN-008 | A letra da alternativa não se repete na mesma questão. | Existente |
 | RN-009 | A questão e suas alternativas são gravadas juntas: ou tudo é salvo, ou nada é. | Proposta |
 
@@ -63,7 +63,7 @@ Significado de cada tipo, como proposta de uso consistente:
 | ID | Regra | Classificação |
 |---|---|---|
 | RN-016 | Quiz e simulado têm ao menos uma questão. Cada questão aparece uma vez e ocupa uma posição única. | Unicidade existente; mínimo proposto |
-| RN-017 | No quiz, o resultado aparece após cada resposta. No simulado, só após a finalização. | Proposta ([ADR-003](../decisoes/ADR-003-diferenca-entre-quiz-e-simulado.md)) |
+| RN-017 | No quiz, o resultado aparece após cada resposta. No simulado, só após a finalização; até lá, as respostas ficam fora do histórico e do desempenho. | Confirmada ([ADR-003](../decisoes/ADR-003-diferenca-entre-quiz-e-simulado.md)) |
 | RN-018 | Quiz ou simulado finalizado não recebe novas respostas. Para refazer, cria-se outro. A classificação dos erros continua permitida. | Proposta |
 
 ## 6. Histórico, desempenho e exclusão
@@ -80,3 +80,4 @@ Os identificadores são permanentes; por isso a ordem numérica não acompanha a
 | Versão | Data | Alteração |
 |---|---|---|
 | 1.0.0 | 2026-12-29 | Criação do documento. |
+| 1.1.0 | 2026-12-29 | RN-005, RN-007 e RN-017 confirmadas pelo responsável. |

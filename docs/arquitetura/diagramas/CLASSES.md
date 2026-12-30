@@ -4,8 +4,8 @@
 |---|---|
 | Identificador | DIAG-002 |
 | Data | 2026-12-29 |
-| Versão do documento | 1.0.0 |
-| Versão representada | Planejamento; nenhuma versão lançada |
+| Versão do documento | 1.1.0 |
+| Versão representada | Em desenvolvimento; nenhuma versão lançada |
 | Estado | Proposto; aguarda revisão humana |
 | Fontes | [Modelo de dados](../MODELO_DE_DADOS.md), [Regras de negócio](../../requisitos/REGRAS_DE_NEGOCIO.md) |
 
@@ -17,10 +17,11 @@ Mostra entidades, atributos e multiplicidades. Não há métodos, porque nenhum 
 
 Fonte: [CLS-01-dominio.puml](CLS-01-dominio.puml)
 
-A linha tracejada entre SimuladoQuestao e Tentativa é uma proposta do [ADR-004](../../decisoes/ADR-004-vinculo-entre-tentativa-e-simulado.md). Responsabilidades e diferenças em relação ao banco atual estão no [Modelo de dados](../MODELO_DE_DADOS.md).
+A ligação entre SimuladoQuestao e Tentativa foi definida no [ADR-004](../../decisoes/ADR-004-vinculo-entre-tentativa-e-simulado.md). Responsabilidades e correspondência com o banco estão no [Modelo de dados](../MODELO_DE_DADOS.md).
 
 ## Histórico de alterações
 
 | Versão | Data | Alteração |
 |---|---|---|
 | 1.0.0 | 2026-12-29 | Criação do documento. |
+| 1.1.0 | 2026-12-29 | ADR-004 aprovado. |

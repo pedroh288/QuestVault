@@ -4,12 +4,12 @@
 |---|---|
 | Identificador | DOC-002 |
 | Data | 2026-12-29 |
-| Versão do documento | 1.0.0 |
+| Versão do documento | 1.1.0 |
 | Responsável | @pedroh288 |
 | Estado | Proposto; aguarda revisão humana |
 | Fontes | [Visão geral](VISAO_GERAL.md), [Regras de negócio](REGRAS_DE_NEGOCIO.md) |
 
-As classificações estão definidas na [Visão geral](VISAO_GERAL.md#4-como-ler-o-estado-das-informações). Nenhum requisito desta lista está disponível ao usuário hoje.
+As classificações estão definidas na [Visão geral](VISAO_GERAL.md#4-como-ler-o-estado-das-informações). A situação de cada requisito está na [matriz de rastreabilidade](RASTREABILIDADE.md#2-situação-da-implementação).
 
 ## 1. Requisitos funcionais do escopo inicial
 
@@ -27,10 +27,10 @@ As classificações estão definidas na [Visão geral](VISAO_GERAL.md#4-como-ler
 | RF-010 | O sistema deve permitir classificar o erro de uma tentativa incorreta. | Confirmada | RN-012 a RN-014 |
 | RF-011 | O sistema deve permitir consultar o histórico de tentativas, geral e por questão. | Confirmada | RN-010 |
 | RF-012 | O sistema deve selecionar questões para quizzes e simulados por matéria, conteúdo e dificuldade. | Confirmada | RN-016 |
-| RF-013 | O sistema deve permitir criar e realizar quizzes. | Confirmada; comportamento proposto (ADR-003) | RN-016, RN-017 |
+| RF-013 | O sistema deve permitir criar e realizar quizzes. | Confirmada (ADR-003) | RN-016, RN-017 |
 | RF-014 | O sistema deve permitir criar simulados. | Confirmada | RN-016 |
 | RF-015 | O sistema deve permitir realizar, interromper, retomar e finalizar um simulado. | Realização confirmada; interrupção e retomada propostas | RN-017, RN-018 |
-| RF-016 | O sistema deve permitir consultar o resultado de quizzes e simulados realizados. | Confirmada; depende do ADR-004 | RN-018, RN-019 |
+| RF-016 | O sistema deve permitir consultar o resultado de quizzes e simulados realizados. | Confirmada (ADR-004) | RN-018, RN-019 |
 | RF-017 | O sistema deve mostrar o desempenho básico: total de tentativas, acertos, erros e aproveitamento. | Confirmada | RN-019 |
 
 ## 2. Requisitos funcionais futuros
@@ -69,3 +69,4 @@ Metas numéricas, como tempo de resposta e volume de dados, não foram definidas
 | Versão | Data | Alteração |
 |---|---|---|
 | 1.0.0 | 2026-12-29 | Criação do documento. |
+| 1.1.0 | 2026-12-29 | ADR-003 e ADR-004 aprovados. |

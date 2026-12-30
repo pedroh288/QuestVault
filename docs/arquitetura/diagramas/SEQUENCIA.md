@@ -4,8 +4,8 @@
 |---|---|
 | Identificador | DIAG-003 |
 | Data | 2026-12-29 |
-| Versão do documento | 1.0.0 |
-| Versão representada | Planejamento; nenhuma versão lançada |
+| Versão do documento | 1.1.0 |
+| Versão representada | Em desenvolvimento; nenhuma versão lançada |
 | Estado | Proposto; aguarda revisão humana |
 | Fontes | [Especificação dos casos de uso](../../requisitos/ESPECIFICACAO_CASOS_DE_USO.md), [Arquitetura planejada](../ARQUITETURA_PLANEJADA.md) |
 
@@ -65,3 +65,4 @@ Fonte: [SEQ-06-realizacao-de-simulado.puml](SEQ-06-realizacao-de-simulado.puml)
 | Versão | Data | Alteração |
 |---|---|---|
 | 1.0.0 | 2026-12-29 | Criação do documento. |
+| 1.1.0 | 2026-12-29 | ADR-004 aprovado. |

@@ -1,6 +1,6 @@
 @startuml CDU-01-casos-de-uso
 !include _estilo.iuml
-title CDU-01 — Casos de uso do QuestVault (escopo inicial planejado)
+title CDU-01 — Casos de uso do QuestVault (escopo inicial)
 left to right direction
 
 actor "Usuário" as U

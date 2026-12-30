@@ -7,7 +7,7 @@
 | Identificador | ADR-003 |
 | Data | 2026-12-29 |
 | Responsável | @pedroh288 |
-| Estado | Proposto |
+| Estado | Aprovado |
 | Categoria | Arquitetura |
 | Decisões relacionadas | [ADR-004](ADR-004-vinculo-entre-tentativa-e-simulado.md), DP-02 |
 
@@ -41,7 +41,7 @@ O que diferencia um quiz de um simulado, e os dois precisam de entidades separad
 
 ## 4. Decisão Tomada
 
-**Alternativa recomendada:** A. **Aguarda aprovação do responsável.**
+**Alternativa selecionada:** A, aprovada pelo responsável em 2026-12-29.
 
 | Aspecto | Quiz (modo `treino`) | Simulado (modo `simulado`) |
 |---|---|---|
@@ -65,7 +65,7 @@ O que diferencia um quiz de um simulado, e os dois precisam de entidades separad
 
 ## 7. Plano de Implementação
 
-Após a aprovação: atualizar o estado deste ADR, a RN-017 e a DP-02.
+Implementado em `services/simulados.py`. O quiz recebe o nome "Quiz" e se distingue pela data.
 
 ## 8. Referências
 

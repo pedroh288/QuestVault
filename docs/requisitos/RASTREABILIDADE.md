@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | DOC-007 |
 | Data | 2026-12-29 |
-| Versão do documento | 1.0.0 |
+| Versão do documento | 1.1.0 |
 | Responsável | @pedroh288 |
 | Estado | Proposto; aguarda revisão humana |
 
@@ -30,30 +30,36 @@
 | RF-016 | OBJ-05 | UC-09, UC-11, UC-12 | RN-018, RN-019 | Simulado, Tentativa | SEQ-06, ATV-04, ATV-05 |
 | RF-017 | OBJ-05 | UC-12 | RN-019 | Tentativa | CDU-01 |
 
-## 2. Requisitos e código existente
+## 2. Situação da implementação
 
-Serve para orientar a próxima fase. A existência de uma função de persistência não torna o requisito disponível: falta a aplicação que a utilize.
+Todos os requisitos abaixo estão disponíveis no terminal. Os testes ficam em `tests/`.
 
-| Requisito | O que já existe | O que falta na persistência |
-|---|---|---|
-| RF-001, RF-002 | `materias.py`, `conteudos.py`: cadastro e consulta | Nada para o cadastro e a consulta |
-| RF-003, RF-004 | `questoes.py`, `alternativas.py` | Cinco níveis (DP-01), gravação conjunta (RN-009), validação do gabarito (RN-007) |
-| RF-005 | Consulta geral, por conteúdo e por identificador | Filtros por matéria e dificuldade |
-| RF-006 | Exclusão | Edição; mensagem clara para a exclusão recusada |
-| RF-009 | `tentativas.py`: registro | Vínculo com simulado (ADR-004) |
-| RF-010 | `tentativa_erros.py`: registro e consulta | Recusa de tentativas corretas (RN-012) |
-| RF-011 | Consulta geral e por questão | Tipos de erro na mesma consulta |
-| RF-012 a RF-016 | Somente tabelas `simulados` e `simulado_questoes` | Todas as operações |
-| RF-017 | Cálculo do desempenho geral | Nada para o desempenho básico |
+| Requisito | Código | Testes | Limites |
+|---|---|---|---|
+| RF-001, RF-002 | `database/materias.py`, `database/conteudos.py` | `test_banco.py`, `test_interface.py` | Sem edição nem exclusão (DP-04) |
+| RF-003, RF-004 | `services/questoes.py` | `test_questoes.py`, `test_interface.py` | |
+| RF-005 | `database/questoes.py` | `test_questoes.py` | |
+| RF-006 | `services/questoes.py` | `test_questoes.py` | Só questões sem uso (DP-04, DP-08); edita enunciado, dificuldade e resolução |
+| RF-007 a RF-009 | `services/resolucao.py` | `test_estudo.py`, `test_interface.py` | |
+| RF-010 | `services/resolucao.py` | `test_estudo.py`, `test_interface.py` | Não remove um tipo já registrado |
+| RF-011 | `database/tentativas.py` | `test_estudo.py` | |
+| RF-012 a RF-016 | `services/simulados.py` | `test_estudo.py`, `test_interface.py` | Sem limite de tempo nem cancelamento (DP-07) |
+| RF-017 | `database/tentativas.py` | `test_estudo.py`, `test_interface.py` | |
 
-RF-007 e RF-008 dependem de serviços e de interface, que não existem.
+Os requisitos futuros (RF-F01 a RF-F07) não foram iniciados.
 
-## 3. Testes
+## 3. Regras de negócio e testes
 
-Não há testes automatizados relacionados aos requisitos. Os scripts em `test/` são demonstrações manuais, não versionadas. A coluna de testes deverá ser incluída nesta matriz quando eles existirem.
+| Regras | Testes |
+|---|---|
+| RN-001, RN-002 | `test_banco.py` |
+| RN-003 a RN-009, RN-015 | `test_questoes.py` |
+| RN-010 a RN-014, RN-016 a RN-019 | `test_estudo.py` |
+| RN-020 | Sem teste específico; o gabarito só é exibido após a resposta |
 
 ## 4. Histórico de alterações
 
 | Versão | Data | Alteração |
 |---|---|---|
 | 1.0.0 | 2026-12-29 | Criação do documento. |
+| 1.1.0 | 2026-12-29 | Situação da implementação e testes. |

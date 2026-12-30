@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | DOC-001 |
 | Data | 2026-12-29 |
-| Versão do documento | 1.0.0 |
+| Versão do documento | 1.1.0 |
 | Responsável | @pedroh288 |
 | Estado | Proposto; aguarda revisão humana |
 | Fontes | Definições do responsável em 2026-12-29, `database/schema.sql` |
@@ -62,10 +62,11 @@ Uso por várias pessoas, autenticação e sincronização em nuvem não foram so
 
 ## 8. Situação do software
 
-O projeto está em planejamento e **não há aplicação utilizável**: `main.py` está vazio e não existe interface. O repositório contém uma camada inicial de persistência em `database/`, anterior a esta documentação. Ela difere do plano em alguns pontos, listados no [Modelo de dados](../arquitetura/MODELO_DE_DADOS.md#5-diferenças-em-relação-ao-esquema-existente).
+O escopo inicial está disponível no terminal, com `python main.py`, e ainda não foi lançada nenhuma versão. A situação de cada requisito está na [matriz de rastreabilidade](RASTREABILIDADE.md#2-situação-da-implementação).
 
 ## 9. Histórico de alterações
 
 | Versão | Data | Alteração |
 |---|---|---|
 | 1.0.0 | 2026-12-29 | Criação do documento. |
+| 1.1.0 | 2026-12-29 | Situação do software atualizada após a implementação. |

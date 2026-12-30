@@ -7,7 +7,7 @@
 | Identificador | ADR-004 |
 | Data | 2026-12-29 |
 | Responsável | @pedroh288 |
-| Estado | Proposto |
+| Estado | Aprovado |
 | Categoria | Banco de Dados |
 | Decisões relacionadas | [ADR-003](ADR-003-diferenca-entre-quiz-e-simulado.md), DP-03 |
 
@@ -41,7 +41,7 @@ Como saber quais tentativas pertencem a um quiz ou simulado, já que a mesma que
 
 ## 4. Decisão Tomada
 
-**Alternativa recomendada:** A. **Aguarda aprovação do responsável.**
+**Alternativa selecionada:** A, aprovada pelo responsável em 2026-12-29.
 
 Cada questão de um simulado teria no máximo uma tentativa. Refazer o simulado criaria outro (RN-018).
 
@@ -59,7 +59,7 @@ Cada questão de um simulado teria no máximo uma tentativa. Refazer o simulado 
 
 ## 7. Plano de Implementação
 
-Após a aprovação: atualizar este ADR e a DP-03. A migração do banco pertence à fase de desenvolvimento.
+Implementado na versão 1 de `database/schema.sql`, com uma chave dupla que garante a mesma questão nas duas pontas.
 
 ## 8. Referências
 

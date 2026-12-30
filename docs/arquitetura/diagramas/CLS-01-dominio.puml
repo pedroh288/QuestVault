@@ -81,7 +81,7 @@ Questao "1" *-- "0..*" Alternativa : oferece >
 Questao "1" -- "0..*" Tentativa : recebe >
 Simulado "1" *-- "1..*" SimuladoQuestao : contém >
 Questao "1" -- "0..*" SimuladoQuestao : participa >
-SimuladoQuestao "0..1" .. "0..1" Tentativa : (proposto)\nrespondida por >
+SimuladoQuestao "0..1" -- "0..1" Tentativa : respondida por >
 
 Questao ..> Dificuldade
 Questao ..> TipoQuestao
@@ -89,7 +89,7 @@ Tentativa ..> TipoErro
 Simulado ..> ModoSimulado
 
 note right of Alternativa
-  RN-007 (proposta): questão objetiva
+  RN-007: questão objetiva
   tem ao menos duas alternativas e
   exatamente uma correta (o gabarito).
 end note

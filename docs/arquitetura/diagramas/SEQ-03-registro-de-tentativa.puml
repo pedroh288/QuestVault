@@ -11,7 +11,7 @@ database "SQLite" as B
 S -> P : questão, resposta e resultado
 note right of S
   Em quiz ou simulado, inclui a
-  posição respondida (ADR-004, proposto).
+  posição respondida (ADR-004).
 end note
 P -> B : grava nova tentativa com data e hora (RN-010, RN-011)
 alt falha na gravação
