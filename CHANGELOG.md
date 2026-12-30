@@ -13,7 +13,8 @@
 
 ### Adicionado
 
-- Interface de terminal, aberta por `python main.py`.
+- Interface de terminal, aberta por `python main.py`, com conversa rolável, opções por número, setas ou mouse, e atalhos no rodapé.
+- Dependência do Textual, em `requirements.txt`.
 - Cadastro completo de questões, com alternativas, filtros, edição e exclusão.
 - Resolução com correção automática e classificação dos erros, na hora ou depois.
 - Quizzes, com correção a cada questão, e simulados, com correção no final; os dois podem ser interrompidos e retomados.
@@ -22,9 +23,9 @@
 - Visão geral, requisitos, regras de negócio, especificação dos casos de uso, glossário, matriz de rastreabilidade e decisões pendentes, em `docs/requisitos/`.
 - Modelo de dados e arquitetura planejada, em `docs/arquitetura/`.
 - Diagramas UML de casos de uso, classes, sequência, atividades e estados, em PlantUML e SVG, em `docs/arquitetura/diagramas/`.
-- ADR-002, ADR-003 e ADR-004, sobre tecnologias, quizzes e simulados, e tentativas.
+- ADR-002 a ADR-005, sobre tecnologias, quizzes e simulados, tentativas e interface.
 - Memória do projeto para agentes de IA, em `AI_MEMORY/`.
-- Registro de desenvolvimento, com LOG-001 e LOG-002.
+- Registro de desenvolvimento, com LOG-001 a LOG-003.
 
 ### Modificado
 
