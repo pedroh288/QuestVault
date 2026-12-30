@@ -9,7 +9,7 @@ from pathlib import Path
 from database.connection import inicializar_banco
 
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 RAIZ = Path(__file__).resolve().parent
 VENV = RAIZ / ".venv"
@@ -21,7 +21,10 @@ async def tela_inicial():
     from interface.entrada import menu, mostrar
     from interface.estudo import resolver_questao, tela_historico, tela_simulados
 
-    mostrar(f"Bem-vindo ao QuestVault {__version__}! Escolha uma opção para começar.")
+    mostrar(
+        f"Bem-vindo ao QuestVault {__version__}! Escolha uma opção para começar "
+        "ou digite /ajuda."
+    )
 
     await menu("Menu principal", [
         ("Resolver uma questão", resolver_questao),
@@ -30,6 +33,13 @@ async def tela_inicial():
         ("Questões", tela_questoes),
         ("Matérias e conteúdos", tela_estrutura)
     ], saida="sair")
+
+
+def criar_janela():
+    from interface.comandos import criar_comandos
+    from interface.janela import Janela
+
+    return Janela(tela_inicial, criar_comandos(__version__))
 
 
 def main():
@@ -52,9 +62,7 @@ def main():
         print(problema, file=sys.stderr)
         return 1
 
-    from interface.janela import Janela
-
-    janela = Janela(tela_inicial)
+    janela = criar_janela()
     janela.run()
 
     if not janela.return_code:

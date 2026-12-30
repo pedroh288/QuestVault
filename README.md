@@ -9,7 +9,7 @@ Sistema pessoal para guardar questões de estudo, resolvê-las e aprender com os
 - Classificação dos erros: conceito, fórmula, cálculo, interpretação, atenção, estratégia ou chute.
 - Histórico de tentativas e desempenho.
 
-Versão atual: **0.2.0**. As mudanças de cada versão estão no [CHANGELOG.md](CHANGELOG.md).
+Versão atual: **0.3.0**. As mudanças de cada versão estão no [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -57,6 +57,14 @@ Comece em **Matérias e conteúdos**, cadastre uma questão em **Questões** e d
 | `Page Up` `Page Down` | Rolam a conversa |
 | `Ctrl+L` | Limpa o que já passou |
 | `Ctrl+Q` | Sai |
+
+Em qualquer pergunta, também é possível digitar um comando, sem interromper o que está em andamento:
+
+| Comando | Ação |
+| --- | --- |
+| `/ajuda` | Lista os comandos e as teclas |
+| `/status` | Resume o que há no QuestVault e o desempenho |
+| `/versão` | Mostra a versão |
 
 Para executar os testes: `.venv/bin/python -m unittest`. A documentação completa está em [docs/README.md](docs/README.md).
 

@@ -6,7 +6,7 @@ from textual.widgets import Static
 
 import main
 from database.connection import inicializar_banco
-from interface.janela import Campo, Conversa, Janela, Painel
+from interface.janela import Campo, Conversa, Painel
 from tests.base import TesteComBanco
 
 
@@ -14,7 +14,7 @@ class TesteInterface(TesteComBanco):
     def abrir(self, roteiro, tamanho=(100, 35)):
         """Abre a janela e executa `roteiro(janela, pilot)` dentro dela."""
         async def executar():
-            janela = Janela(main.tela_inicial)
+            janela = main.criar_janela()
             async with janela.run_test(size=tamanho) as pilot:
                 await self.esperar(janela, pilot)
                 await roteiro(janela, pilot)
@@ -171,3 +171,43 @@ class TesteInterface(TesteComBanco):
             )
 
         self.abrir(roteiro)
+
+    def test_comandos_com_barra(self):
+        self.preparar()
+        self.nova_questao()
+        saida = self.executar("/ajuda", "/Status", "/versao", "/versão", "/version")
+        self.assertIn("/status: resume", saida)
+        self.assertIn("Matérias: 1\nConteúdos: 1\nQuestões: 1", saida)
+        self.assertEqual(saida.count(f"\nQuestVault {main.__version__}"), 3)
+
+    def test_status_nao_revela_simulado_aberto(self):
+        self.preparar()
+        self.nova_questao()
+        self.nova_questao()
+        saida = self.executar(
+            "2", "2", "Prova", "", "", "2", "s", "s", "B", "/status"
+        )
+        self.assertIn("em aberto: 1\nTentativas: 0", saida)
+        self.assertNotIn("Aproveitamento", saida)
+
+    def test_comando_nao_interrompe_a_pergunta(self):
+        self.preparar()
+        self.nova_questao()
+
+        async def roteiro(janela, pilot):
+            await self.digitar(janela, pilot, "1", "", "", "1", "/status")
+            await pilot.press("ctrl+l")
+            await pilot.pause()
+            self.assertIn("Quanto é 2³?", self.conversa(janela))
+            await self.digitar(janela, pilot, "B")
+            self.assertIn("Resposta correta!", self.conversa(janela))
+
+        self.abrir(roteiro)
+        self.assertEqual(self.contar("tentativas"), 1)
+
+    def test_comando_desconhecido_e_barra_em_texto_livre(self):
+        saida = self.executar("/nada", "5", "2", "/status", "/etc e /home", "1")
+        self.assertIn("Comando desconhecido", saida)
+        self.assertIn("Matérias: 0", saida)
+        self.assertIn("Matéria", saida)
+        self.assertEqual(self.contar("materias"), 1)

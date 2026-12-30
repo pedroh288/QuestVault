@@ -15,6 +15,17 @@ Nada até o momento.
 
 ---
 
+## [0.3.0] - 2026-12-30
+
+> Comandos iniciados por barra.
+
+### Adicionado
+
+- Comandos `/ajuda`, `/status` e `/versão`, aceitos em qualquer pergunta sem interromper o que está em andamento.
+- Sugestões de novos comandos, em `docs/sugestões_IA.md`.
+
+---
+
 ## [0.2.0] - 2026-12-30
 
 > Nova interface de terminal, com as mesmas funcionalidades.

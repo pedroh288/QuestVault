@@ -57,9 +57,10 @@ class Janela(App):
     Campo { border: round $accent; margin: 0 1; }
     """
 
-    def __init__(self, roteiro):
+    def __init__(self, roteiro, comandos):
         super().__init__()
         self.roteiro = roteiro
+        self.comandos = comandos  # texto digitado -> texto a mostrar, ou None
         self.espera = None  # resposta aguardada pelo roteiro
         self.opcoes = {}  # chave -> texto, da pergunta atual
         self.ancora = None  # última resposta mostrada na conversa
@@ -137,6 +138,33 @@ class Janela(App):
         if self.ancora is not None and self.ancora.is_attached:
             self.ancora.scroll_visible(top=True, animate=False)
 
+    def _executar_comando(self, texto):
+        """Trata um comando com barra. A pergunta atual continua esperando."""
+        if not texto.startswith("/"):
+            return False
+
+        resultado = self.comandos(texto)
+
+        if resultado is None:
+            # Em um campo livre, a barra pode fazer parte do texto.
+            if not self.opcoes:
+                return False
+
+            self.notify(
+                "Comando desconhecido. Digite /ajuda para ver a lista.",
+                title="Erro", severity="error", markup=False
+            )
+        else:
+            # A âncora não muda: Ctrl+L deve manter a questão em andamento.
+            bloco = self.mostrar(f"❯ {texto}", "resposta")
+            self.mostrar(resultado, "texto")
+            self.call_after_refresh(
+                bloco.scroll_visible, top=True, animate=False
+            )
+
+        self.query_one(Campo).clear()
+        return True
+
     def _responder(self, texto):
         if self.espera is not None and not self.espera.done():
             self.query_one(Campo).clear()
@@ -145,6 +173,9 @@ class Janela(App):
     # EVENTOS
 
     def on_input_submitted(self, event):
+        if self._executar_comando(event.value.strip()):
+            return
+
         painel = self.query_one(Painel)
 
         if not event.value.strip() and painel.highlighted is not None:
