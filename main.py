@@ -1,29 +1,64 @@
+"""Ponto de entrada: `python main.py` abre o QuestVault no terminal."""
+
+import importlib.util
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 from database.connection import inicializar_banco
-from interface.acervo import tela_estrutura, tela_questoes
-from interface.entrada import erro, menu
-from interface.estudo import resolver_questao, tela_historico, tela_simulados
+
+
+RAIZ = Path(__file__).resolve().parent
+VENV = RAIZ / ".venv"
+PYTHON_DO_VENV = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+
+
+async def tela_inicial():
+    from interface.acervo import tela_estrutura, tela_questoes
+    from interface.entrada import menu, mostrar
+    from interface.estudo import resolver_questao, tela_historico, tela_simulados
+
+    mostrar("Bem-vindo ao QuestVault! Escolha uma opção para começar.")
+
+    await menu("Menu principal", [
+        ("Resolver uma questão", resolver_questao),
+        ("Quizzes e simulados", tela_simulados),
+        ("Histórico e desempenho", tela_historico),
+        ("Questões", tela_questoes),
+        ("Matérias e conteúdos", tela_estrutura)
+    ], saida="sair")
 
 
 def main():
-    try:
-        inicializar_banco()
-    except RuntimeError as problema:
-        erro(str(problema))
+    if importlib.util.find_spec("textual") is None:
+        # Usa o ambiente do projeto quando ele existe, mesmo sem estar ativado.
+        if PYTHON_DO_VENV.exists() and Path(sys.prefix).resolve() != VENV.resolve():
+            return subprocess.call([str(PYTHON_DO_VENV), str(RAIZ / "main.py")])
+
+        print(
+            "Falta a biblioteca Textual. Instale com:\n"
+            "  python -m venv .venv\n"
+            "  .venv/bin/python -m pip install -r requirements.txt",
+            file=sys.stderr
+        )
         return 1
 
     try:
-        menu("QuestVault", [
-            ("Resolver uma questão", resolver_questao),
-            ("Quizzes e simulados", tela_simulados),
-            ("Histórico e desempenho", tela_historico),
-            ("Questões", tela_questoes),
-            ("Matérias e conteúdos", tela_estrutura)
-        ], saida="sair")
-    except (EOFError, KeyboardInterrupt):
-        print()
+        inicializar_banco()
+    except RuntimeError as problema:
+        print(problema, file=sys.stderr)
+        return 1
 
-    print("Até a próxima!")
-    return 0
+    from interface.janela import Janela
+
+    janela = Janela(tela_inicial)
+    janela.run()
+
+    if not janela.return_code:
+        print("Até a próxima!")
+
+    return janela.return_code or 0
 
 
 if __name__ == "__main__":

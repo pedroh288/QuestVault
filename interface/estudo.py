@@ -6,7 +6,7 @@ from database.tentativas import calcular_desempenho, listar_todas_tentativas
 from interface.acervo import escolher_questao, ler_filtros, mostrar_questao
 from interface.entrada import (
     Cancelado, aviso, confirmar, erro, escolher, ler_inteiro, ler_opcional,
-    ler_texto, menu, resumir, sucesso, titulo
+    ler_texto, menu, mostrar, negativo, perguntar, resumir, sucesso, titulo
 )
 from services import questoes, resolucao, simulados
 
@@ -17,12 +17,19 @@ NOMES_ERRO = dict(zip(CATEGORIAS_ERRO, (
 )))
 
 
-def _perguntar(questao_id, enviar):
+async def _perguntar(questao_id, enviar):
     """Mostra a questão e insiste até receber uma resposta válida."""
-    mostrar_questao(*questoes.obter(questao_id))
+    questao, alternativas = questoes.obter(questao_id)
+    mostrar(questao["enunciado"])
+    opcoes = [(a["letra"], f"{a['letra']}) {a['texto']}") for a in alternativas]
 
     while True:
-        resposta = ler_texto("\nSua resposta")
+        resposta = await perguntar(
+            "Sua resposta", opcoes, "Letra, ou ↑ ↓ e Enter; vazio ou Esc para voltar"
+        )
+
+        if not resposta:
+            raise Cancelado
 
         try:
             return enviar(resposta)
@@ -30,33 +37,34 @@ def _perguntar(questao_id, enviar):
             erro(str(problema))
 
 
-def _mostrar_correcao(correcao):
+async def _mostrar_correcao(correcao):
     gabarito = correcao["gabarito"]
 
     if correcao["acertou"]:
-        sucesso("\nResposta correta!")
+        sucesso("✓ Resposta correta!")
     else:
-        erro("\nResposta incorreta.")
-        print(f"Correta: {gabarito['letra']}) {gabarito['texto']}")
+        negativo("✗ Resposta incorreta.")
+        mostrar(f"Correta: {gabarito['letra']}) {gabarito['texto']}")
 
     if correcao["resolucao"]:
-        print(f"Resolução: {correcao['resolucao']}")
+        mostrar(f"Resolução: {correcao['resolucao']}")
 
     if not correcao["acertou"]:
-        classificar(correcao["tentativa_id"])
+        await classificar(correcao["tentativa_id"])
 
 
-def classificar(tentativa_id):
+async def classificar(tentativa_id):
     """Pergunta os tipos de erro. Deixar vazio adia a classificação."""
-    print("\nPor que errou?")
-
-    for numero, nome in enumerate(NOMES_ERRO.values(), start=1):
-        print(f"  {numero}. {nome}")
+    opcoes = [
+        (str(numero), f"{numero}. {nome}")
+        for numero, nome in enumerate(NOMES_ERRO.values(), start=1)
+    ]
 
     while True:
-        texto = input(
-            "Tipos, separados por espaço (vazio para classificar depois): "
-        ).replace(",", " ").split()
+        texto = (await perguntar(
+            "Por que errou?", opcoes,
+            "Um ou mais números, separados por espaço; vazio ou Esc para depois"
+        )).replace(",", " ").split()
 
         if not texto:
             return
@@ -67,22 +75,22 @@ def classificar(tentativa_id):
         erro(f"Use números de 1 a {len(CATEGORIAS_ERRO)}.")
 
     categorias = {CATEGORIAS_ERRO[int(numero) - 1] for numero in texto}
-    resolucao.classificar(tentativa_id, categorias, ler_opcional("Observação"))
+    resolucao.classificar(tentativa_id, categorias, await ler_opcional("Observação"))
     sucesso("Erro classificado.")
 
 
-def resolver_questao():
-    questao_id = escolher_questao(com_gabarito=True)
-    _mostrar_correcao(_perguntar(
+async def resolver_questao():
+    questao_id = await escolher_questao(com_gabarito=True)
+    await _mostrar_correcao(await _perguntar(
         questao_id, lambda resposta: resolucao.responder(questao_id, resposta)
     ))
 
 
 # QUIZZES E SIMULADOS
 
-def _selecionar():
-    filtros = ler_filtros()
-    quantidade = ler_inteiro("Quantidade de questões")
+async def _selecionar():
+    filtros = await ler_filtros()
+    quantidade = await ler_inteiro("Quantidade de questões")
     selecionadas = simulados.selecionar(quantidade, **filtros)
 
     if not selecionadas:
@@ -94,20 +102,21 @@ def _selecionar():
     return selecionadas
 
 
-def novo_quiz():
-    ids = [questao["id"] for questao in _selecionar()]
-    realizar(simulados.criar("Quiz", "treino", ids), "treino")
+async def novo_quiz():
+    ids = [questao["id"] for questao in await _selecionar()]
+    await realizar(simulados.criar("Quiz", "treino", ids), "treino")
 
 
-def novo_simulado():
-    nome = ler_texto("Nome do simulado")
-    selecionadas = _selecionar()
+async def novo_simulado():
+    nome = await ler_texto("Nome do simulado")
+    selecionadas = await _selecionar()
 
-    print()
-    for ordem, questao in enumerate(selecionadas, start=1):
-        print(f"  {ordem}. {resumir(questao['enunciado'])}")
+    mostrar("\n".join(
+        f"{ordem}. {resumir(questao['enunciado'])}"
+        for ordem, questao in enumerate(selecionadas, start=1)
+    ))
 
-    if not confirmar("Criar o simulado com essas questões?"):
+    if not await confirmar("Criar o simulado com essas questões?"):
         aviso("Nada foi salvo.")
         return
 
@@ -116,25 +125,25 @@ def novo_simulado():
     )
     sucesso("Simulado criado.")
 
-    if confirmar("Começar agora?"):
-        realizar(simulado_id, "simulado")
+    if await confirmar("Começar agora?"):
+        await realizar(simulado_id, "simulado")
 
 
-def realizar(simulado_id, modo):
+async def realizar(simulado_id, modo):
     pendentes = simulados.pendentes(simulado_id)
 
     try:
         for restantes, item in enumerate(pendentes):
             titulo(f"Questão {item['ordem']} — faltam {len(pendentes) - restantes}")
-            correcao = _perguntar(
+            correcao = await _perguntar(
                 item["questao_id"],
                 lambda resposta: simulados.responder(simulado_id, item, resposta)
             )
 
             if correcao:
-                _mostrar_correcao(correcao)
+                await _mostrar_correcao(correcao)
             else:
-                print("Resposta registrada.")
+                mostrar("Resposta registrada.")
 
     except Cancelado:
         if modo == "treino":
@@ -147,21 +156,18 @@ def realizar(simulado_id, modo):
         if faltam:
             aviso(f"{faltam} sem resposta. Ao finalizar, contam como erro.")
 
-        if not confirmar("Finalizar o simulado?"):
+        if not await confirmar("Finalizar o simulado?"):
             aviso("O simulado continua aberto.")
             return
 
     simulados.finalizar(simulado_id)
-    mostrar_resultado(simulado_id, modo)
+    await mostrar_resultado(simulado_id, modo)
 
 
-def mostrar_resultado(simulado_id, modo):
+async def mostrar_resultado(simulado_id, modo):
     resultado = simulados.resultado(simulado_id)
     titulo("Resultado")
     _mostrar_resumo(resultado)
-
-    if resultado["em_branco"]:
-        print(f"Em branco: {resultado['em_branco']}")
 
     if modo == "treino":
         return
@@ -170,22 +176,22 @@ def mostrar_resultado(simulado_id, modo):
         questao, alternativas = questoes.obter(item["questao_id"])
         titulo(f"Questão {item['ordem']}: {'certa' if item['acertou'] else 'errada'}")
         mostrar_questao(questao, alternativas, com_gabarito=True)
-        print(f"\nSua resposta: {item['resposta'] or 'em branco'}")
+        mostrar(f"Sua resposta: {item['resposta'] or 'em branco'}")
 
         if questao["resolucao"]:
-            print(f"Resolução: {questao['resolucao']}")
+            mostrar(f"Resolução: {questao['resolucao']}")
 
     if resultado["erros"]:
-        print("\nPara classificar os erros, use Histórico e desempenho.")
+        mostrar("Para classificar os erros, use Histórico e desempenho.")
 
 
-def abrir_existente():
+async def abrir_existente():
     registros = listar_simulados()
 
     if not registros:
         raise ValueError("Ainda não há quizzes nem simulados.")
 
-    escolhido = escolher("Abrir", [
+    escolhido = await escolher("Abrir", [
         (
             registro,
             f"{MODOS[registro['modo']]}: {registro['nome']}, {registro['criado_em']}, "
@@ -198,21 +204,28 @@ def abrir_existente():
     ])
 
     if escolhido["finalizado_em"]:
-        mostrar_resultado(escolhido["id"], escolhido["modo"])
+        await mostrar_resultado(escolhido["id"], escolhido["modo"])
     else:
-        realizar(escolhido["id"], escolhido["modo"])
+        await realizar(escolhido["id"], escolhido["modo"])
 
 
 # HISTÓRICO E DESEMPENHO
 
 def _mostrar_resumo(resumo):
-    print(f"\nTotal: {resumo['total']}")
-    print(f"Acertos: {resumo['acertos']}")
-    print(f"Erros: {resumo['erros']}")
-    print(f"Aproveitamento: {resumo['aproveitamento']}%".replace(".", ","))
+    linhas = [
+        f"Total: {resumo['total']}",
+        f"Acertos: {resumo['acertos']}",
+        f"Erros: {resumo['erros']}"
+    ]
+
+    if resumo.get("em_branco"):
+        linhas.append(f"Em branco: {resumo['em_branco']}")
+
+    linhas.append(f"Aproveitamento: {resumo['aproveitamento']}%".replace(".", ","))
+    mostrar("\n".join(linhas))
 
 
-def ver_desempenho():
+async def ver_desempenho():
     desempenho = calcular_desempenho()
 
     if not desempenho["total"]:
@@ -226,7 +239,7 @@ def _nomes_dos_erros(tentativa):
     return ", ".join(NOMES_ERRO[e].lower() for e in erros if e)
 
 
-def _ver_historico(questao_id=None):
+async def _ver_historico(questao_id=None):
     tentativas = listar_todas_tentativas(questao_id)
 
     if not tentativas:
@@ -243,29 +256,33 @@ def _ver_historico(questao_id=None):
             f" | {tentativa['resposta'] or 'em branco'} | {situacao}"
         )
 
-    tentativa = escolher("Ver tentativa", [(t, descrever(t)) for t in tentativas])
+    tentativa = await escolher("Ver tentativa", [(t, descrever(t)) for t in tentativas])
 
     mostrar_questao(*questoes.obter(tentativa["questao_id"]), com_gabarito=True)
-    print(f"\n{descrever(tentativa)}")
+    mostrar(descrever(tentativa))
 
     if tentativa["observacao"]:
-        print(f"Observação: {tentativa['observacao']}")
+        mostrar(f"Observação: {tentativa['observacao']}")
 
     if not tentativa["acertou"] and not tentativa["erros"]:
-        classificar(tentativa["id"])
+        await classificar(tentativa["id"])
 
 
-def tela_simulados():
-    menu("Quizzes e simulados", [
+async def _historico_de_uma_questao():
+    await _ver_historico(await escolher_questao())
+
+
+async def tela_simulados():
+    await menu("Quizzes e simulados", [
         ("Novo quiz (correção a cada questão)", novo_quiz),
         ("Novo simulado (correção no final)", novo_simulado),
         ("Continuar ou ver resultado", abrir_existente)
     ])
 
 
-def tela_historico():
-    menu("Histórico e desempenho", [
+async def tela_historico():
+    await menu("Histórico e desempenho", [
         ("Todas as tentativas", _ver_historico),
-        ("Tentativas de uma questão", lambda: _ver_historico(escolher_questao())),
+        ("Tentativas de uma questão", _historico_de_uma_questao),
         ("Desempenho geral", ver_desempenho)
     ])

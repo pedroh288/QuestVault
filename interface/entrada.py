@@ -1,36 +1,36 @@
-"""Leitura e exibição no terminal, comuns a todas as telas."""
+"""Leitura e exibição, comuns a todas as telas."""
 
-import os
-import sys
-
-from utils import colors
+from interface.janela import janela_atual
 
 
 class Cancelado(Exception):
     """O usuário deixou o campo vazio para voltar."""
 
 
-def pintar(texto, cor):
-    if not sys.stdout.isatty() or os.environ.get("NO_COLOR"):
-        return texto
-
-    return f"{cor}{texto}{colors.cor_reset}"
+def mostrar(texto):
+    janela_atual.get().mostrar(texto, "texto")
 
 
 def titulo(texto):
-    print("\n" + pintar(f"== {texto} ==", colors.cor_ciano_negrito))
+    janela_atual.get().mostrar(texto, "titulo")
 
 
 def sucesso(texto):
-    print(pintar(texto, colors.cor_verde))
+    janela_atual.get().mostrar(texto, "texto sucesso")
 
 
 def aviso(texto):
-    print(pintar(texto, colors.cor_amarelo))
+    janela_atual.get().mostrar(texto, "texto aviso")
+
+
+def negativo(texto):
+    """Resultado desfavorável, que deve continuar visível na conversa."""
+    janela_atual.get().mostrar(texto, "texto erro")
 
 
 def erro(texto):
-    print(pintar(texto, colors.cor_vermelho))
+    """Problema a corrigir, em uma notificação temporária."""
+    janela_atual.get().notify(texto, title="Erro", severity="error", markup=False)
 
 
 def resumir(texto, tamanho=60):
@@ -38,12 +38,16 @@ def resumir(texto, tamanho=60):
     return texto if len(texto) <= tamanho else texto[:tamanho - 1] + "…"
 
 
-def ler_opcional(rotulo):
-    return input(f"{rotulo} (opcional): ").strip() or None
+async def perguntar(rotulo, opcoes=(), dica=""):
+    return await janela_atual.get().perguntar(rotulo, opcoes, dica)
 
 
-def ler_texto(rotulo):
-    texto = input(f"{rotulo} (vazio para voltar): ").strip()
+async def ler_opcional(rotulo):
+    return await perguntar(rotulo, dica="Opcional: vazio ou Esc para pular") or None
+
+
+async def ler_texto(rotulo):
+    texto = await perguntar(rotulo, dica="Vazio ou Esc para voltar")
 
     if not texto:
         raise Cancelado
@@ -51,9 +55,9 @@ def ler_texto(rotulo):
     return texto
 
 
-def ler_inteiro(rotulo, opcional=False):
+async def ler_inteiro(rotulo, opcional=False):
     while True:
-        texto = ler_opcional(rotulo) if opcional else ler_texto(rotulo)
+        texto = await (ler_opcional(rotulo) if opcional else ler_texto(rotulo))
 
         if texto is None:
             return None
@@ -64,9 +68,11 @@ def ler_inteiro(rotulo, opcional=False):
             erro("Digite um número inteiro.")
 
 
-def confirmar(pergunta):
+async def confirmar(pergunta):
     while True:
-        resposta = input(f"{pergunta} (s/n): ").strip().lower()
+        resposta = (await perguntar(
+            pergunta, [("s", "Sim"), ("n", "Não")], "s ou n, ou ↑ ↓ e Enter"
+        )).lower()
 
         if resposta in ("s", "sim"):
             return True
@@ -77,20 +83,21 @@ def confirmar(pergunta):
         erro("Responda com s ou n.")
 
 
-def escolher(rotulo, opcoes, vazio=None):
+async def escolher(rotulo, opcoes, vazio=None):
     """Mostra as opções numeradas e devolve o valor da escolhida.
 
     `opcoes` é uma lista de (valor, texto). Se `vazio` for informado, ele
     explica o que acontece ao não escolher, e o retorno é None. Sem ele,
     deixar vazio volta para a tela anterior.
     """
-    print()
-
-    for numero, (_, texto) in enumerate(opcoes, start=1):
-        print(f"  {numero}. {texto}")
+    numeradas = [
+        (str(numero), f"{numero}. {texto}")
+        for numero, (_, texto) in enumerate(opcoes, start=1)
+    ]
+    dica = f"Número, ou ↑ ↓ e Enter; vazio ou Esc {vazio or 'para voltar'}"
 
     while True:
-        escolha = input(f"{rotulo} (vazio {vazio or 'para voltar'}): ").strip()
+        escolha = await perguntar(rotulo, numeradas, dica)
 
         if not escolha:
             if vazio:
@@ -103,14 +110,14 @@ def escolher(rotulo, opcoes, vazio=None):
         erro(f"Digite um número de 1 a {len(opcoes)}.")
 
 
-def menu(nome, opcoes, saida="voltar"):
-    """Repete um menu até o usuário sair. Cada opção é (texto, função)."""
+async def menu(nome, opcoes, saida="voltar"):
+    """Repete um menu até o usuário sair. Cada opção é (texto, função assíncrona)."""
     while True:
-        titulo(nome)
+        janela_atual.get().sub_title = nome
 
         try:
-            acao = escolher(
-                "Opção",
+            acao = await escolher(
+                nome,
                 [(funcao, texto) for texto, funcao in opcoes],
                 vazio=f"para {saida}"
             )
@@ -118,7 +125,7 @@ def menu(nome, opcoes, saida="voltar"):
             if acao is None:
                 return
 
-            acao()
+            await acao()
 
         except Cancelado:
             aviso("Voltando.")

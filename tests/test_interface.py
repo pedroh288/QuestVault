@@ -1,19 +1,57 @@
-import contextlib
-import io
+import asyncio
 from unittest import mock
 
+from textual import events
+from textual.widgets import Static
+
 import main
+from database.connection import inicializar_banco
+from interface.janela import Campo, Conversa, Janela, Painel
 from tests.base import TesteComBanco
 
 
 class TesteInterface(TesteComBanco):
+    def abrir(self, roteiro, tamanho=(100, 35)):
+        """Abre a janela e executa `roteiro(janela, pilot)` dentro dela."""
+        async def executar():
+            janela = Janela(main.tela_inicial)
+            async with janela.run_test(size=tamanho) as pilot:
+                await self.esperar(janela, pilot)
+                await roteiro(janela, pilot)
+
+        inicializar_banco()
+        asyncio.run(executar())
+
+    async def esperar(self, janela, pilot):
+        """Espera a próxima pergunta ou o fim do programa."""
+        for _ in range(200):
+            await pilot.pause()
+            if not janela.is_running or (janela.espera and not janela.espera.done()):
+                return
+        self.fail("A interface não voltou a perguntar.")
+
+    async def digitar(self, janela, pilot, *entradas):
+        for entrada in entradas:
+            janela.query_one(Campo).value = entrada
+            await pilot.press("enter")
+            await self.esperar(janela, pilot)
+
+    def conversa(self, janela):
+        blocos = janela.query_one(Conversa).query(Static)
+        return "\n".join(str(bloco.render()) for bloco in blocos)
+
     def executar(self, *entradas):
-        """Roda o programa com as linhas digitadas e devolve o que apareceu."""
-        saida = io.StringIO()
-        with mock.patch("builtins.input", side_effect=[*entradas, EOFError]):
-            with contextlib.redirect_stdout(saida):
-                self.assertEqual(main.main(), 0)
-        return saida.getvalue()
+        """Digita as linhas e devolve a conversa e as notificações."""
+        saida = []
+
+        async def roteiro(janela, pilot):
+            with mock.patch.object(janela, "notify") as notificar:
+                await self.digitar(janela, pilot, *entradas)
+                saida.append(self.conversa(janela))
+                saida.extend(chamada.args[0] for chamada in notificar.call_args_list)
+
+        self.abrir(roteiro)
+        return "\n".join(saida)
 
     def test_primeiro_uso_ate_a_classificacao(self):
         self.executar(
@@ -63,3 +101,73 @@ class TesteInterface(TesteComBanco):
         self.executar("4", "1", "1", "1", "2", "1", "Pergunta", "V", "", "", "", "", "", "n")
         self.executar("4", "1", "1", "1", "1", "1", "Pergunta", "", "n")
         self.assertEqual(self.contar("questoes"), 0)
+
+    def test_escolha_com_as_setas(self):
+        async def roteiro(janela, pilot):
+            await pilot.press("down", "down", "enter")
+            await self.esperar(janela, pilot)
+            self.assertEqual(janela.sub_title, "Quizzes e simulados")
+            await pilot.press("escape")
+            await self.esperar(janela, pilot)
+            self.assertEqual(janela.sub_title, "Menu principal")
+
+        self.abrir(roteiro)
+
+    def test_clique_escolhe_e_mantem_o_foco_no_campo(self):
+        async def roteiro(janela, pilot):
+            await pilot.click(Conversa)
+            self.assertIs(janela.focused, janela.query_one(Campo))
+            await pilot.click(Painel, offset=(5, 4))
+            await self.esperar(janela, pilot)
+            self.assertEqual(janela.sub_title, "Questões")
+            self.assertIs(janela.focused, janela.query_one(Campo))
+
+        self.abrir(roteiro)
+
+    def test_esc_limpa_o_campo_antes_de_voltar(self):
+        async def roteiro(janela, pilot):
+            await self.digitar(janela, pilot, "4")
+            await pilot.press("9", "escape")
+            self.assertEqual(janela.query_one(Campo).value, "")
+            self.assertEqual(janela.sub_title, "Questões")
+
+        self.abrir(roteiro)
+
+    def test_sair_pelo_menu_encerra(self):
+        async def roteiro(janela, pilot):
+            await pilot.press("escape")
+            await self.esperar(janela, pilot)
+            self.assertFalse(janela.is_running)
+
+        self.abrir(roteiro)
+
+    def test_limpar_mantem_a_questao_em_andamento(self):
+        self.preparar()
+        self.nova_questao()
+
+        async def roteiro(janela, pilot):
+            await self.digitar(janela, pilot, "1", "", "", "1", "Z")
+            await pilot.press("ctrl+l")
+            await pilot.pause()
+            self.assertNotIn("Bem-vindo", self.conversa(janela))
+            self.assertIn("Quanto é 2³?\n", self.conversa(janela) + "\n")
+
+        self.abrir(roteiro)
+
+    def test_colchetes_e_linhas_coladas(self):
+        self.preparar()
+
+        async def roteiro(janela, pilot):
+            await self.digitar(janela, pilot, "5", "2")
+            janela.query_one(Campo).post_message(
+                events.Paste("[red]Física\nmoderna[/nada]")
+            )
+            await pilot.pause()
+            await pilot.press("enter")
+            await self.esperar(janela, pilot)
+            await self.digitar(janela, pilot, "1")
+            self.assertEqual(
+                self.conversa(janela).count("[red]Física moderna[/nada]"), 2
+            )
+
+        self.abrir(roteiro)
