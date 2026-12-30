@@ -9,21 +9,36 @@
 
 ## [Não lançado]
 
-> Alterações realizadas, mas ainda não publicadas em uma versão oficial. As mudanças abaixo são somente de documentação; nenhuma funcionalidade foi implementada ou lançada.
+> Alterações realizadas, mas ainda não publicadas em uma versão oficial.
 
 ### Adicionado
 
+- Interface de terminal, aberta por `python main.py`.
+- Cadastro completo de questões, com alternativas, filtros, edição e exclusão.
+- Resolução com correção automática e classificação dos erros, na hora ou depois.
+- Quizzes, com correção a cada questão, e simulados, com correção no final; os dois podem ser interrompidos e retomados.
+- Migração do banco, com cópia de segurança.
+- Testes automatizados, em `tests/`, e README principal.
 - Visão geral, requisitos, regras de negócio, especificação dos casos de uso, glossário, matriz de rastreabilidade e decisões pendentes, em `docs/requisitos/`.
 - Modelo de dados e arquitetura planejada, em `docs/arquitetura/`.
 - Diagramas UML de casos de uso, classes, sequência, atividades e estados, em PlantUML e SVG, em `docs/arquitetura/diagramas/`.
-- ADR-002, aprovado, com as tecnologias iniciais; ADR-003 e ADR-004, propostos, sobre quizzes, simulados e tentativas.
+- ADR-002, ADR-003 e ADR-004, sobre tecnologias, quizzes e simulados, e tentativas.
 - Memória do projeto para agentes de IA, em `AI_MEMORY/`.
-- Registro de desenvolvimento, com o LOG-001.
+- Registro de desenvolvimento, com LOG-001 e LOG-002.
 
 ### Modificado
 
+- Dificuldade em cinco níveis, no lugar de três.
+- Histórico no horário local, com os tipos de erro.
 - Índice de `docs/`, que passa a separar o planejamento do levantamento do código existente.
 - Este arquivo, que deixa de ser um modelo em branco.
+
+### Corrigido
+
+- Questão e alternativas são gravadas juntas; uma falha não deixa mais cadastro incompleto.
+- Uma questão não pode mais ter duas alternativas corretas.
+- Só tentativas incorretas podem ser classificadas.
+- Mensagem clara ao tentar excluir uma questão em uso.
 
 ---
 
