@@ -1,5 +1,7 @@
 # Estado e Próximos Passos
 
+> **Retrato histórico de 2026-11-30**, anterior à interface, aos serviços e à versão 1 do banco. Para a situação atual, veja o [estado do projeto](../AI_MEMORY/00_CONTEXT/CURRENT_STATE.md).
+
 ## Concluído
 
 - Esquema SQLite para catálogo de estudo, histórico e estrutura de simulados.

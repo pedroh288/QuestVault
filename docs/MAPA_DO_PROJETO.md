@@ -1,5 +1,7 @@
 # Mapa do Projeto QuestVault
 
+> **Retrato histórico de 2026-11-30**, anterior à interface, aos serviços e à versão 1 do banco. Para a situação atual, veja o [estado do projeto](../AI_MEMORY/00_CONTEXT/CURRENT_STATE.md).
+
 ## Objetivo
 
 O QuestVault é um projeto Python para montar um acervo de questões de estudo e acompanhar a prática. Seu modelo atual organiza questões por disciplina e conteúdo, armazena alternativas e resoluções, registra cada tentativa de resposta e classifica os motivos dos erros. O esquema também prevê simulados, embora sua camada Python ainda não exista.

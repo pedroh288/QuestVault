@@ -1,51 +1,42 @@
 # Banco de Dados
 
-## Inicialização e localização
+O modelo conceitual está em [Modelo de dados](arquitetura/MODELO_DE_DADOS.md). Este documento descreve o banco em si.
 
-`database.connection` determina a raiz a partir de sua própria localização, cria `data/` se necessário e usa o arquivo `data/questvault.db`. `inicializar_banco()` lê `database/schema.sql` e executa seu conteúdo com `executescript`.
+## Localização e versão
 
-Toda conexão ativa `PRAGMA foreign_keys = ON`. Isso é importante porque o SQLite deixa a fiscalização de chaves estrangeiras desativada por padrão em novas conexões.
+O arquivo é `data/questvault.db`, criado na primeira execução e ignorado pelo Git. A versão do esquema fica em `PRAGMA user_version`; a atual é a 1. Toda conexão ativa as chaves estrangeiras.
 
-## Modelo relacional
+## Inicialização e migração
 
-```mermaid
-erDiagram
-    MATERIAS ||--o{ CONTEUDOS : possui
-    CONTEUDOS ||--o{ QUESTOES : classifica
-    QUESTOES ||--o{ ALTERNATIVAS : oferece
-    QUESTOES ||--o{ TENTATIVAS : recebe
-    TENTATIVAS ||--o{ TENTATIVA_ERROS : classifica
-    SIMULADOS ||--o{ SIMULADO_QUESTOES : contem
-    QUESTOES ||--o{ SIMULADO_QUESTOES : participa
-```
+`inicializar_banco()` é chamada a cada execução:
+
+| Situação | O que acontece |
+| --- | --- |
+| Banco novo | Cria as tabelas de `database/schema.sql`. |
+| Banco na versão atual | Nada. |
+| Banco anterior à versão 1, sem questões | Copia para `questvault-antes-da-v1.db` e recria as tabelas de questões e tentativas. Matérias, conteúdos e simulados são mantidos. |
+| Banco anterior à versão 1, com questões | Recusa e não altera nada, porque a escala antiga de dificuldade não tem conversão definida. |
+| Banco de versão mais nova | Recusa. |
+
+Para mudar o esquema, altere `schema.sql`, aumente `VERSAO_ESQUEMA` e acrescente o passo de migração em `connection.py`, com teste.
 
 ## Tabelas
 
 | Tabela | Finalidade | Regras importantes |
 | --- | --- | --- |
-| `materias` | Disciplinas, como Matemática. | `nome` obrigatório e único. |
-| `conteudos` | Assuntos dentro de uma disciplina. | FK para `materias`; par `(materia_id, nome)` único. |
-| `questoes` | Enunciado, metadados e resolução. | FK para `conteudos`; dificuldade somente 1, 2 ou 3; tipo `multipla_escolha` ou `verdadeiro_falso`. |
-| `alternativas` | Opções de resposta. | FK para `questoes` com cascata; letra única por questão; `correta` é 0 ou 1. |
-| `tentativas` | Respostas já dadas. | FK para `questoes`; `acertou` é 0 ou 1; data automática. |
-| `tentativa_erros` | Categorias que explicam um erro. | FK para `tentativas` com cascata; categoria restrita; sem repetição por tentativa. |
-| `simulados` | Metadados de um treino ou simulado. | modo `treino` ou `simulado`; finalização opcional. |
-| `simulado_questoes` | Associação ordenada entre simulados e questões. | FKs; uma questão e uma posição não se repetem no mesmo simulado. |
+| `materias` | Áreas de estudo. | Nome único. |
+| `conteudos` | Assuntos de uma matéria. | Nome único na matéria. |
+| `questoes` | Enunciado, classificação, origem e resolução. | Dificuldade de 1 a 5; tipo `multipla_escolha` ou `verdadeiro_falso`. |
+| `alternativas` | Opções de resposta. | Letra única e no máximo uma correta por questão; excluídas com a questão. |
+| `tentativas` | Respostas dadas. | `simulado_questao_id` só em quiz ou simulado, sem repetição e da mesma questão. |
+| `tentativa_erros` | Tipos de erro. | Sete categorias, sem repetição por tentativa. |
+| `simulados` | Quizzes (`treino`) e simulados. | Aberto enquanto `finalizado_em` for nulo. |
+| `simulado_questoes` | Questões e ordem. | Questão e posição únicas em cada simulado. |
 
-## Campos da questão
+## Datas
 
-Além de `conteudo_id`, `enunciado`, `dificuldade` e `tipo`, a tabela `questoes` permite registrar `fonte`, `prova`, `ano`, `especificacao`, `resolucao` e `criada_em`.
+São gravadas em UTC e convertidas para o horário local nas listagens.
 
-## Categorias de erro aceitas
+## Cópia de segurança
 
-`conceito`, `formula`, `calculo`, `interpretacao`, `atencao`, `estrategia` e `chute`.
-
-## Índices
-
-O esquema tem índices sobre as chaves de navegação usadas nas consultas: conteúdo por matéria, questão por conteúdo, alternativa por questão, tentativa por questão, erro por tentativa e questões por simulado.
-
-## Cuidados de integridade
-
-- O banco não impõe que uma questão de múltipla escolha tenha exatamente uma alternativa correta. A regra precisa ser implementada no fluxo de cadastro, caso seja necessária.
-- `tentativas.questao_id` não tem `ON DELETE CASCADE`; por isso, uma questão com tentativa associada não deve ser removida sem uma decisão explícita de retenção ou exclusão do histórico.
-- A função `registrar_erros()` elimina categorias repetidas antes do insert, mas não traduz um `tentativa_id` inexistente para uma mensagem de domínio: o SQLite levantará `IntegrityError`.
+Com o programa fechado, copie `data/questvault.db`. O QuestVault não faz cópias periódicas.

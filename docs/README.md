@@ -1,6 +1,6 @@
 # QuestVault — documentação
 
-Este diretório é o ponto de entrada da documentação técnica do QuestVault. Ele reúne dois conjuntos: o **planejamento** do sistema e o **levantamento** do código que já existe. Se os dois divergirem, o planejamento indica para onde o projeto vai e o levantamento, como está hoje.
+Este diretório é o ponto de entrada da documentação técnica do QuestVault. Ele reúne o **planejamento** do sistema e a **referência do código**.
 
 ## Planejamento
 
@@ -16,18 +16,18 @@ Este diretório é o ponto de entrada da documentação técnica do QuestVault. 
 - Decisões: [ADR-002](decisoes/ADR-002-tecnologias-iniciais.md), [ADR-003](decisoes/ADR-003-diferenca-entre-quiz-e-simulado.md) e [ADR-004](decisoes/ADR-004-vinculo-entre-tentativa-e-simulado.md). O ADR-001 é o modelo em branco.
 - [Registro de desenvolvimento](DEVELOPMENT_LOG.md).
 
-## Levantamento do código existente
+## Referência do código
 
-O mapa foi elaborado a partir do código, do esquema SQLite, dos testes de demonstração, das anotações em `log/progresso1.txt` e do histórico Git disponível em 30 de novembro de 2026.
+O levantamento inicial foi elaborado a partir do código, do esquema SQLite, dos testes de demonstração, das anotações em `log/progresso1.txt` e do histórico Git disponível em 30 de novembro de 2026.
 
 ### Navegação
 
-- [Mapa do projeto](MAPA_DO_PROJETO.md): objetivo, estado atual, estrutura e fluxo de dados.
+- [Mapa do projeto](MAPA_DO_PROJETO.md): retrato histórico de 2026-11-30.
 - [Arquitetura](ARQUITETURA.md): camadas, dependências e decisões de implementação.
 - [Banco de dados](BANCO_DE_DADOS.md): modelo relacional, tabelas, regras e índices.
 - [Referência dos módulos](MODULOS.md): funções públicas, entradas, saídas e validações.
 - [Desenvolvimento](DESENVOLVIMENTO.md): preparação, inicialização, testes existentes e convenções.
-- [Estado e próximos passos](ESTADO_E_PROXIMOS_PASSOS.md): itens concluídos, lacunas e prioridades sugeridas.
+- [Estado e próximos passos](ESTADO_E_PROXIMOS_PASSOS.md): retrato histórico de 2026-11-30.
 
 ### Escopo do levantamento
 

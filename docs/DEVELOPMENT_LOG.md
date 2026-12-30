@@ -14,7 +14,7 @@
 | Nome do projeto | QuestVault |
 | Repositório | https://github.com/pedroh288/QuestVault |
 | Tipo de projeto | Software |
-| Estado do desenvolvimento | Planejamento |
+| Estado do desenvolvimento | Desenvolvimento |
 | Data de criação do registro | 2026-12-29 |
 | Última atualização | 2026-12-29 |
 | Responsável | @pedroh288 |
@@ -25,12 +25,73 @@
 - **Sistema operacional:** Linux.
 - **Linguagem:** Python 3.13 no ambiente local.
 - **Banco de dados:** SQLite, em arquivo local.
-- **Hardware e implantação:** não se aplicam; o projeto é um software local em planejamento.
+- **Hardware e implantação:** não se aplicam; o projeto é um software local.
 
 ---
 # 2. Histórico de Desenvolvimento
 
 > Adicione novos registros no início desta seção. Não sobrescreva silenciosamente registros anteriores. O modelo completo de registro está no repositório `TEMPLATES`, em `docs/DEVELOPMENT_LOG.md`.
+
+---
+
+## LOG-002 — Implementação do escopo inicial
+
+| Metadado | Informação |
+|---|---|
+| Identificador | LOG-002 |
+| Data | 2026-12-29 |
+| Responsável | Claude Code, a pedido de @pedroh288 |
+| Categoria | Desenvolvimento |
+| Estado | Concluído; aguarda revisão humana |
+| Commit relacionado | Commits de 2026-12-29 posteriores a `301b068` |
+| Issue relacionada | Nenhuma |
+
+### 1. Objetivo
+
+Tornar o escopo inicial utilizável no terminal.
+
+### 2. Contexto
+
+Só existia a persistência inicial, com divergências em relação ao plano. O responsável resolveu DP-01, DP-02, DP-03 e DP-05.
+
+### 3. Atividades Realizadas
+
+| Arquivo / Componente | Operação | Descrição |
+|---|---|---|
+| `database/` | Modificado | Esquema na versão 1, migração, transações compartilhadas, filtros e módulo de simulados |
+| `services/`, `interface/`, `main.py` | Criado | Regras, telas e ponto de entrada |
+| `tests/` | Criado | 30 testes com `unittest` |
+| `utils/` | Versionado | Arquivos do responsável, sem alteração; as cores passaram a ser usadas |
+| `data/questvault.db` | Modificado | Excluídas 2 questões e 2 tentativas de teste, a pedido; banco migrado |
+| `README.md`, `docs/`, `AI_MEMORY/` | Modificado | Situação atual |
+
+### 4. Implementação Técnica
+
+Detalhes em [ARQUITETURA.md](ARQUITETURA.md) e [BANCO_DE_DADOS.md](BANCO_DE_DADOS.md).
+
+### 5. Problemas e Diagnóstico
+
+| Problema identificado | Solução aplicada | Estado |
+|---|---|---|
+| O histórico revelaria o resultado de um simulado aberto | Respostas de simulado aberto ficam fora do histórico e do desempenho | Resolvido |
+| Mudar o limite da dificuldade exige recriar a tabela | Migração só para bancos sem questões, com cópia | Resolvido |
+
+### 6. Testes e Validação
+
+| Teste | Resultado obtido | Estado |
+|---|---|---|
+| `python -m unittest` | 30 testes aprovados | APROVADO |
+| Integridade do banco real após a migração | Sem erros; 1 matéria e 3 conteúdos mantidos | APROVADO |
+| Navegação no terminal com o banco real | Menus e consultas funcionaram | APROVADO |
+| Uso com questões reais | — | NÃO EXECUTADO |
+
+### 7. Resultados e Próximas Atividades
+
+Faltam a revisão do responsável e as decisões DP-04, DP-06, DP-08 e DP-12, que têm comportamento provisório. As cópias `questvault-antes-da-limpeza.db` e `questvault-antes-da-v1.db`, em `data/`, podem ser apagadas pelo responsável quando não forem mais úteis.
+
+---
+
+**Fim do registro — LOG-002**
 
 ---
 
