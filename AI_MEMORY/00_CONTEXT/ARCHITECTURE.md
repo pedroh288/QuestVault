@@ -8,14 +8,14 @@ atualizado_em: "2026-12-29"
 > Visão estrutural resumida. Decisões individuais permanecem nos ADRs oficiais.
 
 ## Organização
-Camadas propostas (DP-12), com dependência em uma só direção: Interface → Serviços → Persistência → SQLite.
+Camadas implementadas, ainda sem confirmação formal (DP-12), com dependência em uma só direção: Interface → Serviços → Persistência → SQLite.
 
 ## Componentes e responsabilidades
 | Componente | Responsabilidade | Dependências | Situação |
 |---|---|---|---|
-| Interface | Conversar com o usuário no terminal | Serviços | Não existe |
-| Serviços | Casos de uso e regras de negócio | Persistência | Não existe |
-| Persistência | Leitura e gravação | SQLite | Parcial, em `database/` |
+| Interface | Conversar com o usuário no terminal | Serviços | `interface/` |
+| Serviços | Casos de uso e regras de negócio | Persistência | `services/` |
+| Persistência | Leitura e gravação | SQLite | `database/` |
 | SQLite | Dados e integridade | — | Esquema em `database/schema.sql` |
 
 ## Entidades
@@ -28,4 +28,4 @@ Materia, Conteudo, Questao, Alternativa, Tentativa, Simulado e SimuladoQuestao. 
 - [Índice de decisões](../02_MEMORY/DECISIONS/README.md)
 
 ## Limitações e pontos de evolução
-Ver [ARQUITETURA_PLANEJADA.md](../../docs/arquitetura/ARQUITETURA_PLANEJADA.md#3-pontos-de-atenção).
+Referência das funções: [MODULOS.md](../../docs/MODULOS.md). Ver também [ARQUITETURA_PLANEJADA.md](../../docs/arquitetura/ARQUITETURA_PLANEJADA.md#3-pontos-de-atenção).

@@ -11,8 +11,10 @@ atualizado_em: "2026-12-29"
 - Identificadores: OBJ, RF, RF-F, RNF, RN, UC, DP, ADR, LOG, DOC e DIAG. São sequenciais e nunca reutilizados.
 - Datas: `AAAA-MM-DD`.
 - Commits: Commitizen, no formato `tipo(arquivo ou pasta/): descrição em português`. A descrição começa com um substantivo, em minúscula e sem ponto final, como "adição de" ou "atualização de"; o corpo explica a mudança em uma ou duas frases. Um commit por unidade lógica.
+- Branch: commits direto na `master`; criar outra só a pedido do responsável.
+- Testes: `python -m unittest`; cada regra nova ou corrigida tem teste, sempre em banco temporário.
 - Push: somente com autorização explícita do responsável.
 - Changelog: mudanças entram em "Não lançado"; versões seguem o versionamento semântico e só são criadas pelo responsável.
-- Formatação e lint, branches e testes: não definidos.
+- Formatação e lint: não definidos; seguir o estilo dos arquivos existentes.
 - Documentação: as normas ficam no repositório `TEMPLATES`, em `normas_doc/`, fora deste projeto.
 - Segurança e segredos: nunca versionar credenciais nem o banco local.

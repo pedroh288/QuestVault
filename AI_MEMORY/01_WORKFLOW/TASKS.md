@@ -9,13 +9,15 @@ atualizado_em: "2026-12-29"
 
 ## Próximas
 - [ ] [TASK-002] Revisar a documentação de planejamento — prioridade: alta — referência: [docs/README.md](../../docs/README.md)
-- [ ] [TASK-003] Resolver DP-01, DP-02, DP-03 e DP-05 — prioridade: alta — referência: [DECISOES_PENDENTES.md](../../docs/requisitos/DECISOES_PENDENTES.md)
-- [ ] [TASK-004] Resolver as demais decisões pendentes — prioridade: média — referência: mesmo documento
-- [ ] [TASK-005] Preencher o `README.md` da raiz, hoje vazio — prioridade: média
-- [ ] [TASK-006] Planejar a migração do banco — prioridade: média — dependência: TASK-003
+- [ ] [TASK-004] Resolver as demais decisões pendentes — prioridade: alta para DP-04, DP-06, DP-08 e DP-12 — referência: [DECISOES_PENDENTES.md](../../docs/requisitos/DECISOES_PENDENTES.md)
+- [ ] [TASK-008] Definir a primeira versão — prioridade: média — dependência: uso com questões reais
 
 ## Em andamento
 - Nenhuma.
 
 ## Concluídas recentemente
+- [x] [TASK-007] Escopo inicial no terminal, com testes — 2026-12-29 — registro: LOG-002
+- [x] [TASK-006] Migração do banco para a versão 1 — 2026-12-29 — registro: LOG-002
+- [x] [TASK-005] `README.md` da raiz — 2026-12-29
+- [x] [TASK-003] DP-01, DP-02, DP-03 e DP-05 — 2026-12-29
 - [x] [TASK-001] Documentação de planejamento e diagramas — 2026-12-29 — registro: LOG-001; revisão humana pendente

@@ -20,7 +20,7 @@ responsavel: "@pedroh288"
 - Público-alvo: uso pessoal, por uma pessoa.
 
 ## Escopo funcional
-- Funcionalidades planejadas: matérias e conteúdos; questões e alternativas; resolução e correção; tentativas; classificação de erros; quizzes; simulados; histórico; desempenho básico.
+- Funcionalidades do escopo inicial: matérias e conteúdos; questões e alternativas; resolução e correção; tentativas; classificação de erros; quizzes; simulados; histórico; desempenho básico.
 - Possibilidades futuras: questões discursivas, revisão automática, recomendação, estatísticas detalhadas, inteligência artificial, geração assistida de questões e interface gráfica ou web.
 - Fora do escopo: várias pessoas, autenticação e sincronização em nuvem, que não foram solicitadas.
 - Restrições: Python, SQLite e terminal na primeira versão. O DEKU_IA é referência de organização, nunca de funcionalidades.
@@ -35,7 +35,8 @@ responsavel: "@pedroh288"
 - `docs/requisitos/`: escopo, requisitos, regras, casos de uso e pendências.
 - `docs/arquitetura/`: modelo de dados, arquitetura e diagramas.
 - `docs/decisoes/`: ADRs.
-- `database/`: camada inicial de persistência, anterior ao planejamento.
+- `main.py`, `interface/`, `services/`, `database/` e `utils/`: código.
+- `tests/`: testes automatizados.
 
 ## Referências
 - Estado atual: [CURRENT_STATE.md](CURRENT_STATE.md)
