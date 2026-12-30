@@ -1,8 +1,8 @@
 import sqlite3
-from database.connection import conectar
+from database.connection import usar_conexao
 
 
-def cadastrar_alternativa(questao_id, letra, texto, correta=False):
+def cadastrar_alternativa(questao_id, letra, texto, correta=False, conexao=None):
     letra = letra.strip().upper()
     texto = texto.strip()
 
@@ -15,97 +15,62 @@ def cadastrar_alternativa(questao_id, letra, texto, correta=False):
     if not isinstance(correta, bool):
         raise ValueError("O campo correta deve ser True ou False.")
 
-    conexao = conectar()
-
     try:
-        cursor = conexao.execute(
-            """
-            INSERT INTO alternativas (
-                questao_id,
-                letra,
-                texto,
-                correta
-            )
-            VALUES (?, ?, ?, ?)
-            """,
-            (questao_id, letra, texto, int(correta))
-        )
-
-        conexao.commit()
-
-        return cursor.lastrowid
+        with usar_conexao(conexao) as conexao:
+            return conexao.execute(
+                """
+                INSERT INTO alternativas (
+                    questao_id,
+                    letra,
+                    texto,
+                    correta
+                )
+                VALUES (?, ?, ?, ?)
+                """,
+                (questao_id, letra, texto, int(correta))
+            ).lastrowid
 
     except sqlite3.IntegrityError as erro:
         if "FOREIGN KEY constraint failed" in str(erro):
             raise ValueError("A questão informada não existe.")
 
-        if "UNIQUE constraint failed" in str(erro):
+        if "alternativas.letra" in str(erro):
             raise ValueError("Essa letra já está cadastrada nessa questão.")
+
+        if "UNIQUE constraint failed" in str(erro):
+            raise ValueError("Essa questão já tem uma alternativa correta.")
 
         raise
 
-    finally:
-        conexao.close()
 
-
-def listar_alternativas(questao_id):
-    conexao = conectar()
-
-    try:
-        cursor = conexao.execute(
+def listar_alternativas(questao_id, conexao=None):
+    with usar_conexao(conexao) as conexao:
+        return conexao.execute(
             """
             SELECT id, letra, texto, correta
             FROM alternativas
             WHERE questao_id = ?
-            ORDER BY letra
+            ORDER BY id
             """,
             (questao_id,)
-        )
-
-        alternativas = cursor.fetchall()
-
-        return alternativas
-
-    finally:
-        conexao.close()
+        ).fetchall()
 
 
-def buscar_alternativa_correta(questao_id):
-    conexao = conectar()
-
-    try:
-        cursor = conexao.execute(
+def buscar_alternativa_correta(questao_id, conexao=None):
+    with usar_conexao(conexao) as conexao:
+        return conexao.execute(
             """
             SELECT id, letra, texto
             FROM alternativas
             WHERE questao_id = ? AND correta = 1
             """,
             (questao_id,)
-        )
-
-        alternativa = cursor.fetchone()
-
-        return alternativa
-
-    finally:
-        conexao.close()
+        ).fetchone()
 
 
-def excluir_alternativas(questao_id):
-    conexao = conectar()
-
-    try:
-        cursor = conexao.execute(
-            """
-            DELETE FROM alternativas
-            WHERE questao_id = ?
-            """,
+def excluir_alternativas(questao_id, conexao=None):
+    with usar_conexao(conexao) as conexao:
+        return conexao.execute(
+            "DELETE FROM alternativas WHERE questao_id = ?",
             (questao_id,)
-        )
-
-        conexao.commit()
-
-        return cursor.rowcount
-
-    finally:
-        conexao.close()
+        ).rowcount

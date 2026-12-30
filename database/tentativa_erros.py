@@ -1,4 +1,4 @@
-from database.connection import conectar
+from database.connection import usar_conexao
 
 
 CATEGORIAS_ERRO = (
@@ -12,7 +12,8 @@ CATEGORIAS_ERRO = (
 )
 
 
-def registrar_erros(tentativa_id, categorias):
+def registrar_erros(tentativa_id, categorias, conexao=None):
+    """Associa categorias à tentativa. As que ela já tem são mantidas."""
     if not categorias:
         return 0
 
@@ -22,37 +23,36 @@ def registrar_erros(tentativa_id, categorias):
 
     if categorias_invalidas:
         raise ValueError(
-            f"Categorias inválidas: {', '.join(categorias_invalidas)}"
+            f"Categorias inválidas: {', '.join(sorted(categorias_invalidas))}"
         )
 
-    conexao = conectar()
+    with usar_conexao(conexao) as conexao:
+        tentativa = conexao.execute(
+            "SELECT acertou FROM tentativas WHERE id = ?",
+            (tentativa_id,)
+        ).fetchone()
 
-    try:
-        for categoria in categorias:
-            conexao.execute(
-                """
-                INSERT INTO tentativa_erros (
-                    tentativa_id,
-                    categoria
-                )
-                VALUES (?, ?)
-                """,
-                (tentativa_id, categoria)
-            )
+        if tentativa is None:
+            raise ValueError("A tentativa informada não existe.")
 
-        conexao.commit()
+        if tentativa["acertou"]:
+            raise ValueError("Só tentativas incorretas podem ser classificadas.")
 
-        return len(categorias)
+        conexao.executemany(
+            """
+            INSERT INTO tentativa_erros (tentativa_id, categoria)
+            VALUES (?, ?)
+            ON CONFLICT DO NOTHING
+            """,
+            [(tentativa_id, categoria) for categoria in sorted(categorias)]
+        )
 
-    finally:
-        conexao.close()
+    return len(categorias)
 
 
-def listar_erros_por_tentativa(tentativa_id):
-    conexao = conectar()
-
-    try:
-        cursor = conexao.execute(
+def listar_erros_por_tentativa(tentativa_id, conexao=None):
+    with usar_conexao(conexao) as conexao:
+        erros = conexao.execute(
             """
             SELECT categoria
             FROM tentativa_erros
@@ -60,33 +60,17 @@ def listar_erros_por_tentativa(tentativa_id):
             ORDER BY categoria
             """,
             (tentativa_id,)
-        )
+        ).fetchall()
 
-        erros = cursor.fetchall()
-
-        return [erro[0] for erro in erros]
-
-    finally:
-        conexao.close()
+        return [erro["categoria"] for erro in erros]
 
 
-def listar_todos_erros():
-    conexao = conectar()
-
-    try:
-        cursor = conexao.execute(
+def listar_todos_erros(conexao=None):
+    with usar_conexao(conexao) as conexao:
+        return conexao.execute(
             """
-            SELECT
-                tentativa_erros.tentativa_id,
-                tentativa_erros.categoria
+            SELECT tentativa_id, categoria
             FROM tentativa_erros
-            ORDER BY tentativa_erros.tentativa_id
+            ORDER BY tentativa_id
             """
-        )
-
-        erros = cursor.fetchall()
-
-        return erros
-
-    finally:
-        conexao.close()
+        ).fetchall()

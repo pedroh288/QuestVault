@@ -1,4 +1,5 @@
-PRAGMA foreign_keys = ON;
+-- Versão 1 do esquema (PRAGMA user_version). Ao mudar este arquivo,
+-- atualize VERSAO_ESQUEMA e a migração em connection.py.
 
 -- DISCIPLINAS
 CREATE TABLE IF NOT EXISTS materias (
@@ -27,7 +28,7 @@ CREATE TABLE IF NOT EXISTS questoes (
     enunciado TEXT NOT NULL,
 
     dificuldade INTEGER NOT NULL
-        CHECK (dificuldade IN (1, 2, 3)),
+        CHECK (dificuldade BETWEEN 1 AND 5),
 
     tipo TEXT NOT NULL
         CHECK (tipo IN ('multipla_escolha', 'verdadeiro_falso')),
@@ -39,7 +40,7 @@ CREATE TABLE IF NOT EXISTS questoes (
 
     resolucao TEXT,
 
-    criada_em DATETIME DEFAULT CURRENT_TIMESTAMP,
+    criada_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (conteudo_id)
         REFERENCES conteudos(id)
@@ -67,16 +68,22 @@ CREATE TABLE IF NOT EXISTS alternativas (
 CREATE TABLE IF NOT EXISTS tentativas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     questao_id INTEGER NOT NULL,
+    -- Preenchido só quando a resposta é dada em um quiz ou simulado (ADR-004)
+    simulado_questao_id INTEGER UNIQUE,
     resposta TEXT,
     acertou INTEGER NOT NULL
         CHECK (acertou IN (0, 1)),
 
     observacao TEXT,
 
-    respondida_em DATETIME DEFAULT CURRENT_TIMESTAMP,
+    respondida_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (questao_id)
-        REFERENCES questoes(id)
+        REFERENCES questoes(id),
+
+    -- Chave dupla: a tentativa e a posição precisam ser da mesma questão
+    FOREIGN KEY (simulado_questao_id, questao_id)
+        REFERENCES simulado_questoes(id, questao_id)
 );
 
 
@@ -114,7 +121,7 @@ CREATE TABLE IF NOT EXISTS simulados (
     modo TEXT NOT NULL
         CHECK (modo IN ('treino', 'simulado')),
 
-    criado_em DATETIME DEFAULT CURRENT_TIMESTAMP,
+    criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     finalizado_em DATETIME
 );
 
@@ -134,7 +141,8 @@ CREATE TABLE IF NOT EXISTS simulado_questoes (
         REFERENCES questoes(id),
 
     UNIQUE (simulado_id, questao_id),
-    UNIQUE (simulado_id, ordem)
+    UNIQUE (simulado_id, ordem),
+    UNIQUE (id, questao_id)
 );
 
 
@@ -147,6 +155,10 @@ ON questoes(conteudo_id);
 
 CREATE INDEX IF NOT EXISTS idx_alternativas_questao
 ON alternativas(questao_id);
+
+-- No máximo uma alternativa correta por questão (RN-007)
+CREATE UNIQUE INDEX IF NOT EXISTS idx_alternativas_correta
+ON alternativas(questao_id) WHERE correta = 1;
 
 CREATE INDEX IF NOT EXISTS idx_tentativas_questao
 ON tentativas(questao_id);

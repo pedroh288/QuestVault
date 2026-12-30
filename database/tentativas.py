@@ -1,12 +1,30 @@
 import sqlite3
-from database.connection import conectar
+from database.connection import usar_conexao
+
+
+# O resultado de um simulado só aparece depois da finalização (RN-017). Por
+# isso, as respostas de um simulado aberto ficam fora do histórico e do
+# desempenho. As de um quiz aparecem na hora.
+SEM_SIMULADO_ABERTO = """
+    NOT EXISTS (
+        SELECT 1
+        FROM simulado_questoes
+        INNER JOIN simulados
+            ON simulado_questoes.simulado_id = simulados.id
+        WHERE simulado_questoes.id = tentativas.simulado_questao_id
+            AND simulados.modo = 'simulado'
+            AND simulados.finalizado_em IS NULL
+    )
+"""
 
 
 def registrar_tentativa(
     questao_id,
     resposta,
     acertou,
-    observacao=None
+    observacao=None,
+    simulado_questao_id=None,
+    conexao=None
 ):
     if not isinstance(acertou, bool):
         raise ValueError("O resultado deve ser True ou False.")
@@ -14,151 +32,106 @@ def registrar_tentativa(
     if resposta is not None:
         resposta = resposta.strip()
 
-    conexao = conectar()
-
     try:
-        cursor = conexao.execute(
-            """
-            INSERT INTO tentativas (
-                questao_id,
-                resposta,
-                acertou,
-                observacao
-            )
-            VALUES (?, ?, ?, ?)
-            """,
-            (
-                questao_id,
-                resposta,
-                int(acertou),
-                observacao
-            )
-        )
-
-        conexao.commit()
-
-        return cursor.lastrowid
+        with usar_conexao(conexao) as conexao:
+            return conexao.execute(
+                """
+                INSERT INTO tentativas (
+                    questao_id,
+                    simulado_questao_id,
+                    resposta,
+                    acertou,
+                    observacao
+                )
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    questao_id,
+                    simulado_questao_id,
+                    resposta,
+                    int(acertou),
+                    observacao
+                )
+            ).lastrowid
 
     except sqlite3.IntegrityError as erro:
         if "FOREIGN KEY constraint failed" in str(erro):
-            raise ValueError("A questão informada não existe.")
+            raise ValueError(
+                "A questão não existe ou não faz parte do quiz ou simulado."
+            )
+
+        if "UNIQUE constraint failed" in str(erro):
+            raise ValueError("Essa questão do quiz ou simulado já foi respondida.")
 
         raise
 
-    finally:
-        conexao.close()
 
-
-def buscar_tentativa(tentativa_id):
-    conexao = conectar()
-
-    try:
-        cursor = conexao.execute(
-            """
-            SELECT *
-            FROM tentativas
-            WHERE id = ?
-            """,
+def buscar_tentativa(tentativa_id, conexao=None):
+    with usar_conexao(conexao) as conexao:
+        return conexao.execute(
+            "SELECT * FROM tentativas WHERE id = ?",
             (tentativa_id,)
-        )
-
-        tentativa = cursor.fetchone()
-
-        return tentativa
-
-    finally:
-        conexao.close()
+        ).fetchone()
 
 
-def listar_tentativas_por_questao(questao_id):
-    conexao = conectar()
-
-    try:
-        cursor = conexao.execute(
-            """
-            SELECT
-                id,
-                resposta,
-                acertou,
-                observacao,
-                respondida_em
-            FROM tentativas
-            WHERE questao_id = ?
-            ORDER BY respondida_em DESC
-            """,
-            (questao_id,)
-        )
-
-        tentativas = cursor.fetchall()
-
-        return tentativas
-
-    finally:
-        conexao.close()
+def atualizar_observacao(tentativa_id, observacao, conexao=None):
+    with usar_conexao(conexao) as conexao:
+        return conexao.execute(
+            "UPDATE tentativas SET observacao = ? WHERE id = ?",
+            (observacao, tentativa_id)
+        ).rowcount > 0
 
 
-def listar_todas_tentativas():
-    conexao = conectar()
+def listar_tentativas_por_questao(questao_id, conexao=None):
+    return listar_todas_tentativas(questao_id, conexao)
 
-    try:
-        cursor = conexao.execute(
-            """
+
+def listar_todas_tentativas(questao_id=None, conexao=None):
+    """Lista as tentativas, da mais recente para a mais antiga."""
+    with usar_conexao(conexao) as conexao:
+        return conexao.execute(
+            f"""
             SELECT
                 tentativas.id,
+                tentativas.questao_id,
                 questoes.enunciado,
                 tentativas.resposta,
                 tentativas.acertou,
                 tentativas.observacao,
-                tentativas.respondida_em
+                datetime(tentativas.respondida_em, 'localtime') AS respondida_em,
+                (
+                    SELECT group_concat(categoria)
+                    FROM tentativa_erros
+                    WHERE tentativa_id = tentativas.id
+                ) AS erros
             FROM tentativas
             INNER JOIN questoes
                 ON tentativas.questao_id = questoes.id
-            ORDER BY tentativas.respondida_em DESC
-            """
-        )
-
-        tentativas = cursor.fetchall()
-
-        return tentativas
-
-    finally:
-        conexao.close()
+            WHERE (:questao IS NULL OR questoes.id = :questao)
+                AND {SEM_SIMULADO_ABERTO}
+            ORDER BY tentativas.respondida_em DESC, tentativas.id DESC
+            """,
+            {"questao": questao_id}
+        ).fetchall()
 
 
-def calcular_desempenho():
-    conexao = conectar()
-
-    try:
-        cursor = conexao.execute(
-            """
-            SELECT
-                COUNT(*) AS total,
-                SUM(acertou) AS acertos,
-                COUNT(*) - SUM(acertou) AS erros
+def calcular_desempenho(conexao=None):
+    with usar_conexao(conexao) as conexao:
+        total, acertos = conexao.execute(
+            f"""
+            SELECT COUNT(*), COALESCE(SUM(acertou), 0)
             FROM tentativas
+            WHERE {SEM_SIMULADO_ABERTO}
             """
-        )
+        ).fetchone()
 
-        desempenho = cursor.fetchone()
+    return resumir(total, acertos)
 
-        total, acertos, erros = desempenho
 
-        if total == 0:
-            return {
-                "total": 0,
-                "acertos": 0,
-                "erros": 0,
-                "aproveitamento": 0
-            }
-
-        aproveitamento = (acertos / total) * 100
-
-        return {
-            "total": total,
-            "acertos": acertos,
-            "erros": erros,
-            "aproveitamento": round(aproveitamento, 2)
-        }
-
-    finally:
-        conexao.close()
+def resumir(total, acertos):
+    return {
+        "total": total,
+        "acertos": acertos,
+        "erros": total - acertos,
+        "aproveitamento": round(acertos / total * 100, 2) if total else 0
+    }
