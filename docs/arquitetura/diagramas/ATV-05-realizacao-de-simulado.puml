@@ -1,0 +1,38 @@
+@startuml ATV-05-realizacao-de-simulado
+!include _estilo.iuml
+title ATV-05 — Realização de simulado (UC-11)
+|Usuário|
+start
+:Escolher um simulado;
+|QuestVault|
+if (Já finalizado?) then (sim)
+  :Mostrar somente o resultado (RN-018);
+  stop
+else (não)
+endif
+while (Há questão sem resposta e o usuário continua?) is (sim)
+  :Apresentar a próxima questão;
+  |Usuário|
+  :Responder;
+  |QuestVault|
+  :Corrigir e registrar a tentativa, sem mostrar o resultado (RN-017);
+endwhile (não)
+|Usuário|
+if (Finalizar agora?) then (não)
+  :Interromper; o simulado segue aberto;
+  stop
+else (sim)
+endif
+|QuestVault|
+if (Restam questões sem resposta?) then (sim)
+  :Registrar como respostas em branco (RN-011);
+else (não)
+endif
+:Registrar a data de finalização;
+:Mostrar resultado, gabaritos e resoluções;
+if (Há erros?) then (sim)
+  :Classificar os erros (ATV-03); <<procedure>>
+else (não)
+endif
+stop
+@enduml

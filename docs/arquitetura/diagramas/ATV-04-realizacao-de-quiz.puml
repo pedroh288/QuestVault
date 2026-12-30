@@ -1,0 +1,38 @@
+@startuml ATV-04-realizacao-de-quiz
+!include _estilo.iuml
+title ATV-04 — Realização de quiz (UC-08, UC-09)
+|Usuário|
+start
+:Informar filtros e quantidade;
+|QuestVault|
+:Selecionar questões compatíveis;
+if (Há questões?) then (não)
+  :Sugerir a revisão dos filtros;
+  stop
+else (sim)
+endif
+:Criar o quiz com as questões em ordem;
+while (Há questão sem resposta?) is (sim)
+  :Apresentar a próxima questão;
+  |Usuário|
+  if (Continuar?) then (não)
+    :Interromper;
+    |QuestVault|
+    :Manter o quiz aberto para retomada;
+    stop
+  else (sim)
+  endif
+  |Usuário|
+  :Responder;
+  |QuestVault|
+  :Corrigir e registrar a tentativa;
+  :Mostrar logo o resultado e a resolução (RN-017);
+  if (Acertou?) then (sim)
+  else (não)
+    :Classificar o erro (ATV-03); <<procedure>>
+  endif
+endwhile (não)
+:Finalizar o quiz;
+:Mostrar o resumo de acertos e erros;
+stop
+@enduml

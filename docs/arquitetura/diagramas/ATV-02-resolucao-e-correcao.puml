@@ -1,0 +1,35 @@
+@startuml ATV-02-resolucao-e-correcao
+!include _estilo.iuml
+title ATV-02 — Resolução e correção (UC-04, UC-05)
+|Usuário|
+start
+:Escolher uma questão;
+|QuestVault|
+if (Questão existe?) then (não)
+  :Informar que não foi encontrada;
+  stop
+else (sim)
+endif
+:Apresentar enunciado e alternativas, sem gabarito;
+|Usuário|
+if (Vai responder?) then (não)
+  :Desistir;
+  stop
+else (sim)
+endif
+:Informar a resposta;
+|QuestVault|
+:Comparar com o gabarito;
+:Registrar nova tentativa com data e hora;
+if (Tentativa gravada?) then (não)
+  :Informar que a resposta não foi salva;
+  stop
+else (sim)
+endif
+:Mostrar resultado, gabarito e resolução, se houver;
+if (Acertou?) then (sim)
+else (não)
+  :Classificar o erro (ATV-03); <<procedure>>
+endif
+stop
+@enduml

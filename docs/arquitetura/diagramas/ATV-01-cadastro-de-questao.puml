@@ -1,0 +1,34 @@
+@startuml ATV-01-cadastro-de-questao
+!include _estilo.iuml
+title ATV-01 — Cadastro de questão (UC-02)
+|Usuário|
+start
+:Solicitar novo cadastro;
+|QuestVault|
+if (Há conteúdo cadastrado?) then (não)
+  :Orientar a organizar matérias e conteúdos (UC-01);
+  stop
+else (sim)
+endif
+repeat
+  |Usuário|
+  :Informar conteúdo, enunciado, tipo e dificuldade;
+  :Informar alternativas e indicar a correta;
+  :Informar resolução e origem, se houver;
+  if (Confirma o envio?) then (não)
+    :Cancelar o cadastro;
+    stop
+  else (sim)
+  endif
+  |QuestVault|
+  :Validar os dados (RN-004 a RN-008);
+  backward :Mostrar os problemas encontrados;
+repeat while (Dados válidos?) is (não) not (sim)
+:Gravar questão e alternativas juntas (RN-009);
+if (Gravação concluída?) then (sim)
+  :Confirmar o cadastro;
+else (não)
+  :Desfazer tudo e informar a falha;
+endif
+stop
+@enduml

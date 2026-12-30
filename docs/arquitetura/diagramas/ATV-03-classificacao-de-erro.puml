@@ -1,0 +1,33 @@
+@startuml ATV-03-classificacao-de-erro
+!include _estilo.iuml
+title ATV-03 — Classificação de erro (UC-06)
+|QuestVault|
+start
+if (Tentativa incorreta?) then (não)
+  :Informar que não há erro a classificar;
+  stop
+else (sim)
+endif
+:Apresentar os sete tipos de erro;
+|Usuário|
+if (Classificar agora?) then (não)
+  :Deixar sem classificação;
+  note right
+    Pode ser classificada depois,
+    pelo histórico (RN-014, proposta).
+  end note
+  stop
+else (sim)
+endif
+repeat
+  |Usuário|
+  :Escolher um ou mais tipos;
+  :Acrescentar observação, se desejar;
+  |QuestVault|
+  :Validar os tipos (RN-013);
+  backward :Indicar os tipos inválidos;
+repeat while (Tipos válidos?) is (não) not (sim)
+:Associar os tipos à tentativa;
+:Confirmar a classificação;
+stop
+@enduml
