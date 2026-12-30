@@ -1,0 +1,44 @@
+@startuml SEQ-01-cadastro-de-questao
+!include _estilo.iuml
+title SEQ-01 — Cadastro de questão (UC-02)
+actor "Usuário" as U
+participant "Interface\n(terminal)" as I
+participant "Serviço de\nquestões" as S
+participant "Persistência" as P
+database "SQLite" as B
+
+U -> I : solicita novo cadastro
+I -> S : solicita matérias e conteúdos
+S -> P : consulta matérias e conteúdos
+P -> B : leitura
+B --> P : registros
+P --> S : matérias e conteúdos
+S --> I : opções disponíveis
+alt nenhum conteúdo cadastrado
+  I --> U : orienta a organizar matérias e conteúdos (UC-01)
+else há conteúdo
+  I --> U : apresenta as opções
+  U -> I : informa conteúdo, enunciado, tipo, dificuldade,\nalternativas, gabarito e dados opcionais
+  I -> S : envia os dados da questão
+  S -> S : valida as regras (RN-004 a RN-008)
+  alt dados inválidos
+    S --> I : lista os problemas
+    I --> U : pede a correção; nada foi gravado
+  else dados válidos
+    S -> P : grava questão e alternativas juntas (RN-009)
+    P -> B : transação única
+    alt falha na gravação
+      B --> P : erro
+      P -> B : desfaz a transação
+      P --> S : falha
+      S --> I : cadastro não realizado
+      I --> U : informa a falha
+    else gravação concluída
+      B --> P : confirmação
+      P --> S : identificador da questão
+      S --> I : cadastro realizado
+      I --> U : confirma o cadastro
+    end
+  end
+end
+@enduml

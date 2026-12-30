@@ -1,0 +1,40 @@
+@startuml SEQ-05-criacao-de-simulado
+!include _estilo.iuml
+title SEQ-05 — Criação de simulado (UC-10)
+actor "Usuário" as U
+participant "Interface\n(terminal)" as I
+participant "Serviço de\nsimulados" as S
+participant "Persistência" as P
+database "SQLite" as B
+
+U -> I : informa nome, filtros e quantidade
+I -> S : solicita questões compatíveis
+S -> P : consulta por matéria, conteúdo e dificuldade
+P -> B : leitura
+B --> P : registros
+P --> S : questões encontradas
+alt nenhuma questão encontrada
+  S --> I : seleção vazia
+  I --> U : sugere rever os filtros; nada foi gravado
+else há questões
+  opt quantidade menor que a pedida
+    S --> I : quantidade disponível
+    I --> U : avisa sobre a diferença
+  end
+  S --> I : seleção proposta
+  I --> U : apresenta as questões e pede confirmação
+  alt usuário cancela
+    U -> I : cancela
+    I --> U : encerra sem gravar
+  else usuário confirma
+    U -> I : confirma
+    I -> S : cria o simulado
+    S -> P : grava simulado e questões em ordem, sem repetição (RN-016)
+    P -> B : transação única
+    B --> P : confirmação
+    P --> S : identificador do simulado
+    S --> I : simulado criado
+    I --> U : confirma a criação
+  end
+end
+@enduml

@@ -1,0 +1,30 @@
+@startuml SEQ-04-consulta-de-historico
+!include _estilo.iuml
+title SEQ-04 — Consulta de histórico (UC-07)
+actor "Usuário" as U
+participant "Interface\n(terminal)" as I
+participant "Serviço de\nhistórico" as S
+participant "Persistência" as P
+database "SQLite" as B
+
+U -> I : solicita o histórico (geral ou de uma questão)
+I -> S : pedido com o recorte escolhido
+S -> P : consulta tentativas e tipos de erro
+P -> B : leitura
+B --> P : registros
+P --> S : tentativas, da mais recente para a mais antiga
+alt nenhuma tentativa
+  S --> I : histórico vazio
+  I --> U : informa que não há tentativas
+else há tentativas
+  S --> I : lista de tentativas
+  I --> U : apresenta data, questão, resposta, resultado e tipos de erro
+  opt usuário escolhe uma tentativa
+    U -> I : seleciona a tentativa
+    I --> U : apresenta os detalhes e a observação
+    opt tentativa incorreta e usuário deseja classificar
+      ref over U, I, S, P, B : SEQ-03 — trecho "Classificação do erro"
+    end
+  end
+end
+@enduml

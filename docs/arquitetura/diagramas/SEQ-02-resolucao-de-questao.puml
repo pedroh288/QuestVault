@@ -1,0 +1,37 @@
+@startuml SEQ-02-resolucao-de-questao
+!include _estilo.iuml
+title SEQ-02 — Resolução de questão (UC-04)
+actor "Usuário" as U
+participant "Interface\n(terminal)" as I
+participant "Serviço de\nresolução" as S
+participant "Persistência" as P
+database "SQLite" as B
+
+U -> I : escolhe uma questão
+I -> S : solicita a questão
+S -> P : consulta questão e alternativas
+P -> B : leitura
+B --> P : registros
+P --> S : questão, alternativas e gabarito
+alt questão inexistente
+  S --> I : questão não encontrada
+  I --> U : informa e encerra
+else questão encontrada
+  S --> I : enunciado e alternativas, sem gabarito (RN-020)
+  I --> U : apresenta a questão
+  alt usuário desiste
+    U -> I : cancela
+    I --> U : encerra sem registrar tentativa
+  else usuário responde
+    U -> I : informa a resposta
+    I -> S : envia a resposta
+    S -> S : compara com o gabarito
+    ref over S, P, B : SEQ-03 — Registro de tentativa
+    S --> I : resultado, gabarito e resolução
+    I --> U : apresenta a correção
+    opt resposta incorreta e usuário deseja classificar
+      ref over U, I, S, P, B : SEQ-03 — trecho "Classificação do erro"
+    end
+  end
+end
+@enduml

@@ -1,0 +1,46 @@
+@startuml SEQ-06-realizacao-de-simulado
+!include _estilo.iuml
+title SEQ-06 — Realização de simulado (UC-11)
+actor "Usuário" as U
+participant "Interface\n(terminal)" as I
+participant "Serviço de\nsimulados" as S
+participant "Persistência" as P
+database "SQLite" as B
+
+U -> I : escolhe um simulado
+I -> S : abre o simulado
+S -> P : consulta simulado, questões e respostas já dadas
+P -> B : leitura
+B --> P : registros
+P --> S : dados do simulado
+alt simulado já finalizado (RN-018)
+  S --> I : somente resultado
+  I --> U : apresenta o resultado
+else simulado aberto
+  loop enquanto houver questão sem resposta e o usuário continuar
+    S --> I : próxima questão, sem gabarito
+    I --> U : apresenta a questão
+    U -> I : responde
+    I -> S : envia a resposta
+    S -> S : corrige sem mostrar o resultado (RN-017)
+    ref over S, P, B : SEQ-03 — Registro da tentativa
+    S --> I : resposta registrada
+  end
+  alt usuário interrompe
+    I --> U : simulado continua aberto para retomada
+  else usuário finaliza
+    U -> I : confirma a finalização
+    I -> S : finaliza o simulado
+    S -> P : registra as questões em branco (RN-011)\ne a data de finalização
+    P -> B : transação única
+    B --> P : confirmação
+    P --> S : simulado finalizado
+    S -> S : calcula o resultado (RN-019)
+    S --> I : resultado, gabaritos e resoluções
+    I --> U : apresenta o resultado
+    opt há erros e o usuário deseja classificar
+      ref over U, I, S, P, B : SEQ-03 — trecho "Classificação do erro"
+    end
+  end
+end
+@enduml

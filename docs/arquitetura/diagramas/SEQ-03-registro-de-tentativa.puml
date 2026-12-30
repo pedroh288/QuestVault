@@ -1,0 +1,45 @@
+@startuml SEQ-03-registro-de-tentativa
+!include _estilo.iuml
+title SEQ-03 — Registro de tentativa e classificação do erro (UC-05, UC-06)
+actor "Usuário" as U
+participant "Interface\n(terminal)" as I
+participant "Serviço de\nresolução" as S
+participant "Persistência" as P
+database "SQLite" as B
+
+== Registro da tentativa ==
+S -> P : questão, resposta e resultado
+note right of S
+  Em quiz ou simulado, inclui a
+  posição respondida (ADR-004, proposto).
+end note
+P -> B : grava nova tentativa com data e hora (RN-010, RN-011)
+alt falha na gravação
+  B --> P : erro
+  P --> S : tentativa não registrada
+  S --> I : falha
+  I --> U : informa que a resposta não foi salva
+else gravação concluída
+  B --> P : confirmação
+  P --> S : identificador da tentativa
+end
+
+== Classificação do erro ==
+opt tentativa incorreta e usuário deseja classificar
+  I --> U : apresenta os sete tipos de erro
+  U -> I : escolhe um ou mais tipos
+  I -> S : tentativa e tipos escolhidos
+  S -> S : confere tentativa incorreta e tipos válidos (RN-012, RN-013)
+  alt classificação inválida
+    S --> I : motivo da recusa
+    I --> U : pede nova escolha
+  else classificação válida
+    S -> P : associa os tipos à tentativa
+    P -> B : gravação
+    B --> P : confirmação
+    P --> S : classificação registrada
+    S --> I : sucesso
+    I --> U : confirma a classificação
+  end
+end
+@enduml
