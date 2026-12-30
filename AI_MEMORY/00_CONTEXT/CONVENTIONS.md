@@ -14,7 +14,8 @@ atualizado_em: "2026-12-30"
 - Branch: commits direto na `master`; criar outra só a pedido do responsável.
 - Testes: `.venv/bin/python -m unittest`; cada regra nova ou corrigida tem teste, sempre em banco temporário.
 - Push: somente com autorização explícita do responsável.
-- Changelog: mudanças entram em "Não lançado"; versões seguem o versionamento semântico e só são criadas pelo responsável.
+- Changelog: mudanças entram em "Não lançado" até a versão ser criada.
+- Versões: versionamento semântico, com tag anotada `vX.Y.Z`. Cada correção gera um PATCH; cada funcionalidade ou mudança na estrutura visual, um MINOR. A 1.0.0 depende do responsável. Passos em [DESENVOLVIMENTO.md](../../docs/DESENVOLVIMENTO.md#versões).
 - Formatação e lint: não definidos; seguir o estilo dos arquivos existentes.
 - Documentação: as normas ficam no repositório `TEMPLATES`, em `normas_doc/`, fora deste projeto.
 - Segurança e segredos: nunca versionar credenciais nem o banco local.

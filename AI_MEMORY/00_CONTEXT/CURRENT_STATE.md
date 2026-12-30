@@ -9,13 +9,13 @@ responsavel: "@pedroh288"
 > Resumo curto, atualizado ao final de mudanças relevantes. Evidências devem apontar para arquivos, commits ou registros.
 
 ## Situação geral
-Em desenvolvimento, sem versão lançada. O escopo inicial funciona no terminal (`python main.py`). Principal risco: regras adotadas de forma provisória ainda podem mudar com as decisões do responsável.
+Versão atual: 0.2.0, sem push. A 0.1.0 foi a primeira que funcionou. O escopo inicial funciona no terminal (`python main.py`). Principal risco: regras adotadas de forma provisória ainda podem mudar com as decisões do responsável.
 
 ## Implementado
 - Matérias, conteúdos e questões; resolução e correção; classificação de erros; quizzes e simulados, com interrupção e retomada; histórico e desempenho básico.
 - Banco na versão 1, com migração (`database/connection.py`).
 - Interface em Textual, com conversa, painel de opções e atalhos (ADR-005).
-- 36 testes automatizados em `tests/`, aprovados em 2026-12-30.
+- 37 testes automatizados em `tests/`, aprovados em 2026-12-30.
 - Situação de cada requisito: [RASTREABILIDADE.md](../../docs/requisitos/RASTREABILIDADE.md#2-situação-da-implementação).
 
 ## Em desenvolvimento
@@ -33,5 +33,5 @@ Em desenvolvimento, sem versão lançada. O escopo inicial funciona no terminal 
 
 ## Próxima tarefa prioritária
 - Tarefa: usar o sistema com questões reais e responder às decisões com comportamento provisório.
-- Motivo: confirmar as regras antes de definir a primeira versão.
+- Motivo: confirmar as regras antes da 1.0.0.
 - Dependências: responsável.

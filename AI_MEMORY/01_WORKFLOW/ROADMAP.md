@@ -1,7 +1,7 @@
 ---
 tipo: roadmap
 status: proposed
-atualizado_em: "2026-12-29"
+atualizado_em: "2026-12-30"
 ---
 # Roadmap
 
@@ -13,7 +13,7 @@ atualizado_em: "2026-12-29"
 ## Próximo
 - Edição e exclusão de matérias e conteúdos (DP-04).
 - Edição de questões em uso (DP-08).
-- Definir a primeira versão.
+- Definir quando o sistema passa à 1.0.0.
 
 ## Futuro
 - Questões discursivas, revisão automática, recomendação, estatísticas detalhadas, inteligência artificial, geração assistida e interface gráfica ou web.
