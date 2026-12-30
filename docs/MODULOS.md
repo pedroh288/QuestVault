@@ -45,6 +45,20 @@ As funções de `database/` aceitam o parâmetro opcional `conexao`, para partic
 
 `listar_todas_tentativas` e `calcular_desempenho` deixam de fora as respostas de simulados ainda abertos.
 
+## `interface.janela` e `interface.entrada`
+
+As funções de leitura são assíncronas e exigem `await`.
+
+| Função | Retorno | Comportamento |
+| --- | --- | --- |
+| `Janela(roteiro)` | aplicação Textual | Executa o roteiro e fecha quando ele termina. |
+| `perguntar(rotulo, opcoes, dica)` | texto | Espera a resposta; escolher uma opção equivale a digitar a chave dela. |
+| `ler_texto`, `ler_opcional`, `ler_inteiro`, `confirmar` | valor lido | Repetem até receber um valor válido. |
+| `escolher(rotulo, opcoes, vazio=None)` | valor da opção | Opções numeradas; `vazio` permite não escolher. |
+| `menu(nome, opcoes, saida)` | — | Repete o menu e trata cancelamentos e `ValueError`. |
+| `mostrar`, `titulo`, `sucesso`, `aviso`, `negativo` | — | Escrevem na conversa. |
+| `erro` | — | Mostra uma notificação temporária. |
+
 ## `utils`
 
-`utils/colors.py` tem os códigos de cor usados pela interface. `utils/utils.py` está vazio.
+`utils/colors.py` tem códigos de cor ANSI, sem uso desde a adoção do Textual. `utils/utils.py` está vazio.

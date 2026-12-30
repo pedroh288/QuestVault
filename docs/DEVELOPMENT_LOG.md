@@ -16,7 +16,7 @@
 | Tipo de projeto | Software |
 | Estado do desenvolvimento | Desenvolvimento |
 | Data de criação do registro | 2026-12-29 |
-| Última atualização | 2026-12-29 |
+| Última atualização | 2026-12-30 |
 | Responsável | @pedroh288 |
 | Branch principal | master |
 
@@ -31,6 +31,47 @@
 # 2. Histórico de Desenvolvimento
 
 > Adicione novos registros no início desta seção. Não sobrescreva silenciosamente registros anteriores. O modelo completo de registro está no repositório `TEMPLATES`, em `docs/DEVELOPMENT_LOG.md`.
+
+---
+
+## LOG-003 — Nova interface de terminal
+
+| Metadado | Informação |
+|---|---|
+| Identificador | LOG-003 |
+| Data | 2026-12-30 |
+| Responsável | Claude Code, a pedido de @pedroh288 |
+| Categoria | Desenvolvimento |
+| Estado | Concluído; aguarda revisão humana |
+| Commit relacionado | Commits de 2026-12-30 posteriores a `19a1aeb` |
+| Issue relacionada | Nenhuma |
+
+### 1. Objetivo
+
+Melhorar a interface de terminal, sem mudar funcionalidades.
+
+### 2. Atividades Realizadas
+
+| Arquivo / Componente | Operação | Descrição |
+|---|---|---|
+| `interface/janela.py` | Criado | Janela com conversa, painel de opções, campo de entrada e atalhos |
+| `interface/`, `main.py` | Modificado | Telas assíncronas, sem `input` nem `print` |
+| `requirements.txt` | Criado | Textual, autorizado pelo responsável (ADR-005) |
+| `tests/test_interface.py` | Modificado | Testes no terminal simulado e 6 novos |
+
+`services/`, `database/` e os dados não foram alterados.
+
+### 3. Testes e Validação
+
+| Teste | Resultado obtido | Estado |
+|---|---|---|
+| Testes automatizados | 36 aprovados | APROVADO |
+| Abrir, navegar e sair em um pseudoterminal, com banco vazio | Funcionou, também sem ativar o `.venv` | APROVADO |
+| Uso com questões reais | — | NÃO EXECUTADO |
+
+---
+
+**Fim do registro — LOG-003**
 
 ---
 

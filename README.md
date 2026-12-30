@@ -31,7 +31,7 @@ questvault/
 
 # Tecnologias utilizadas
 
-Python 3 e SQLite, só com a biblioteca padrão.
+Python 3, SQLite e [Textual](https://textual.textualize.io/), usado na interface.
 
 ---
 
@@ -40,14 +40,25 @@ Python 3 e SQLite, só com a biblioteca padrão.
 ```bash
 git clone https://github.com/pedroh288/QuestVault.git
 cd QuestVault
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 python main.py
 ```
 
-Não há dependências a instalar. O banco é criado em `data/questvault.db` na primeira execução.
+O programa usa o `.venv` do projeto mesmo sem ativá-lo. O banco é criado em `data/questvault.db` na primeira execução.
 
-Comece em **Matérias e conteúdos**, cadastre uma questão em **Questões** e depois a resolva. Em qualquer campo, deixe vazio para voltar.
+Comece em **Matérias e conteúdos**, cadastre uma questão em **Questões** e depois a resolva. As opções podem ser escolhidas pelo número, pelas setas ou com o mouse.
 
-Para executar os testes: `python -m unittest`. A documentação completa está em [docs/README.md](docs/README.md).
+| Tecla | Ação |
+| --- | --- |
+| `Enter` | Confirma |
+| `↑` `↓` | Destacam uma opção |
+| `Esc` | Limpa o campo; com ele vazio, volta ou pula |
+| `Page Up` `Page Down` | Rolam a conversa |
+| `Ctrl+L` | Limpa o que já passou |
+| `Ctrl+Q` | Sai |
+
+Para executar os testes: `.venv/bin/python -m unittest`. A documentação completa está em [docs/README.md](docs/README.md).
 
 ---
 
