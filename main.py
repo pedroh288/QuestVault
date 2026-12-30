@@ -9,6 +9,8 @@ from pathlib import Path
 from database.connection import inicializar_banco
 
 
+__version__ = "0.2.0"
+
 RAIZ = Path(__file__).resolve().parent
 VENV = RAIZ / ".venv"
 PYTHON_DO_VENV = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
@@ -19,7 +21,7 @@ async def tela_inicial():
     from interface.entrada import menu, mostrar
     from interface.estudo import resolver_questao, tela_historico, tela_simulados
 
-    mostrar("Bem-vindo ao QuestVault! Escolha uma opção para começar.")
+    mostrar(f"Bem-vindo ao QuestVault {__version__}! Escolha uma opção para começar.")
 
     await menu("Menu principal", [
         ("Resolver uma questão", resolver_questao),

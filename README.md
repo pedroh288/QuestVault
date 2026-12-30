@@ -9,7 +9,7 @@ Sistema pessoal para guardar questões de estudo, resolvê-las e aprender com os
 - Classificação dos erros: conceito, fórmula, cálculo, interpretação, atenção, estratégia ou chute.
 - Histórico de tentativas e desempenho.
 
-O projeto está em desenvolvimento e ainda não tem versão lançada.
+Versão atual: **0.2.0**. As mudanças de cada versão estão no [CHANGELOG.md](CHANGELOG.md).
 
 ---
 

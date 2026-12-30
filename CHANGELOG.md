@@ -11,10 +11,36 @@
 
 > Alterações realizadas, mas ainda não publicadas em uma versão oficial.
 
+Nada até o momento.
+
+---
+
+## [0.2.0] - 2026-12-30
+
+> Nova interface de terminal, com as mesmas funcionalidades.
+
 ### Adicionado
 
-- Interface de terminal, aberta por `python main.py`, com conversa rolável, opções por número, setas ou mouse, e atalhos no rodapé.
-- Dependência do Textual, em `requirements.txt`.
+- Janela com conversa rolável, painel de opções, campo de entrada fixo e atalhos no rodapé.
+- Escolha das opções por número, setas ou mouse.
+- Número da versão na mensagem inicial.
+- ADR-005 e LOG-003, sobre a interface.
+
+### Modificado
+
+- O programa passa a exigir o Textual, indicado em `requirements.txt`.
+- Entradas inválidas aparecem em notificações temporárias.
+- Um texto colado com várias linhas é unido em uma só.
+
+---
+
+## [0.1.0] - 2026-12-29
+
+> Primeira versão que funcionou: atende ao escopo inicial no terminal.
+
+### Adicionado
+
+- Interface de terminal, aberta por `python main.py`.
 - Cadastro completo de questões, com alternativas, filtros, edição e exclusão.
 - Resolução com correção automática e classificação dos erros, na hora ou depois.
 - Quizzes, com correção a cada questão, e simulados, com correção no final; os dois podem ser interrompidos e retomados.
@@ -23,9 +49,9 @@
 - Visão geral, requisitos, regras de negócio, especificação dos casos de uso, glossário, matriz de rastreabilidade e decisões pendentes, em `docs/requisitos/`.
 - Modelo de dados e arquitetura planejada, em `docs/arquitetura/`.
 - Diagramas UML de casos de uso, classes, sequência, atividades e estados, em PlantUML e SVG, em `docs/arquitetura/diagramas/`.
-- ADR-002 a ADR-005, sobre tecnologias, quizzes e simulados, tentativas e interface.
+- ADR-002, ADR-003 e ADR-004, sobre tecnologias, quizzes e simulados, e tentativas.
 - Memória do projeto para agentes de IA, em `AI_MEMORY/`.
-- Registro de desenvolvimento, com LOG-001 a LOG-003.
+- Registro de desenvolvimento, com LOG-001 e LOG-002.
 
 ### Modificado
 
