@@ -58,6 +58,7 @@ Melhorar a interface de terminal, sem mudar funcionalidades.
 | `interface/`, `main.py` | Modificado | Telas assíncronas, sem `input` nem `print` |
 | `requirements.txt` | Criado | Textual, autorizado pelo responsável (ADR-005) |
 | `tests/test_interface.py` | Modificado | Testes no terminal simulado e 6 novos |
+| `main.py`, `tests/test_versao.py`, `CHANGELOG.md` | Modificado | Versionamento semântico, com as versões 0.1.0 (`19a1aeb`) e 0.2.0 |
 
 `services/`, `database/` e os dados não foram alterados.
 
@@ -65,7 +66,7 @@ Melhorar a interface de terminal, sem mudar funcionalidades.
 
 | Teste | Resultado obtido | Estado |
 |---|---|---|
-| Testes automatizados | 36 aprovados | APROVADO |
+| Testes automatizados | 37 aprovados | APROVADO |
 | Abrir, navegar e sair em um pseudoterminal, com banco vazio | Funcionou, também sem ativar o `.venv` | APROVADO |
 | Uso com questões reais | — | NÃO EXECUTADO |
 
