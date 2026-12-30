@@ -15,6 +15,7 @@ Este diretório é o ponto de entrada da documentação técnica do QuestVault. 
 - [Diagramas UML](arquitetura/diagramas/README.md): casos de uso, classes, sequência, atividades e estados.
 - Decisões: [ADR-002](decisoes/ADR-002-tecnologias-iniciais.md), [ADR-003](decisoes/ADR-003-diferenca-entre-quiz-e-simulado.md), [ADR-004](decisoes/ADR-004-vinculo-entre-tentativa-e-simulado.md) e [ADR-005](decisoes/ADR-005-textual-na-interface.md). O ADR-001 é o modelo em branco.
 - [Registro de desenvolvimento](DEVELOPMENT_LOG.md).
+- [Sugestões da IA](sugestões_IA.md): ideias de comandos com barra, ainda não aprovadas.
 
 ## Referência do código
 

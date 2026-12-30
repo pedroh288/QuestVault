@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | DOC-007 |
 | Data | 2026-12-29 |
-| Versão do documento | 1.1.0 |
+| Versão do documento | 1.2.0 |
 | Responsável | @pedroh288 |
 | Estado | Proposto; aguarda revisão humana |
 
@@ -29,6 +29,7 @@
 | RF-015 | OBJ-02 | UC-11 | RN-017, RN-018 | Simulado, Tentativa | SEQ-06, ATV-05, EST-02 |
 | RF-016 | OBJ-05 | UC-09, UC-11, UC-12 | RN-018, RN-019 | Simulado, Tentativa | SEQ-06, ATV-04, ATV-05 |
 | RF-017 | OBJ-05 | UC-12 | RN-019 | Tentativa | CDU-01 |
+| RF-018 | OBJ-05 | — | — | — | — |
 
 ## 2. Situação da implementação
 
@@ -45,6 +46,7 @@ Todos os requisitos abaixo estão disponíveis no terminal. Os testes ficam em `
 | RF-011 | `database/tentativas.py` | `test_estudo.py` | |
 | RF-012 a RF-016 | `services/simulados.py` | `test_estudo.py`, `test_interface.py` | Sem limite de tempo nem cancelamento (DP-07) |
 | RF-017 | `database/tentativas.py` | `test_estudo.py`, `test_interface.py` | |
+| RF-018 | `interface/comandos.py` | `test_interface.py` | |
 
 Os requisitos futuros (RF-F01 a RF-F07) não foram iniciados.
 
@@ -63,3 +65,4 @@ Os requisitos futuros (RF-F01 a RF-F07) não foram iniciados.
 |---|---|---|
 | 1.0.0 | 2026-12-29 | Criação do documento. |
 | 1.1.0 | 2026-12-29 | Situação da implementação e testes. |
+| 1.2.0 | 2026-12-30 | RF-018, comandos com barra. |

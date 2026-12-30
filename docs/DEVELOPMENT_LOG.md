@@ -34,6 +34,44 @@
 
 ---
 
+## LOG-004 — Comandos com barra
+
+| Metadado | Informação |
+|---|---|
+| Identificador | LOG-004 |
+| Data | 2026-12-30 |
+| Responsável | Claude Code, a pedido de @pedroh288 |
+| Categoria | Desenvolvimento |
+| Estado | Concluído; aguarda revisão humana |
+| Commit relacionado | Commits de 2026-12-30 posteriores a `de38619` |
+| Issue relacionada | Nenhuma |
+
+### 1. Objetivo
+
+Aceitar `/ajuda`, `/status` e `/versão` e reunir sugestões de novos comandos.
+
+### 2. Atividades Realizadas
+
+| Arquivo / Componente | Operação | Descrição |
+|---|---|---|
+| `interface/comandos.py` | Criado | Os três comandos |
+| `interface/janela.py`, `main.py` | Modificado | Tratamento da barra e versão 0.3.0 |
+| `tests/test_interface.py` | Modificado | 4 testes novos |
+| `docs/sugestões_IA.md` | Criado | Sugestões, ainda não aprovadas |
+
+### 3. Testes e Validação
+
+| Teste | Resultado obtido | Estado |
+|---|---|---|
+| Testes automatizados | 41 aprovados | APROVADO |
+| Os três comandos em um pseudoterminal, com banco vazio | Funcionaram | APROVADO |
+
+---
+
+**Fim do registro — LOG-004**
+
+---
+
 ## LOG-003 — Nova interface de terminal
 
 | Metadado | Informação |

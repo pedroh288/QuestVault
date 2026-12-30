@@ -5,7 +5,7 @@
 | Identificador | DIAG-001 |
 | Data | 2026-12-29 |
 | Versão do documento | 1.0.0 |
-| Versão representada | 0.1.0; sem mudanças até a 0.2.0 |
+| Versão representada | 0.1.0; sem mudanças até a 0.3.0 |
 | Estado | Proposto; aguarda revisão humana |
 | Fontes | [Especificação dos casos de uso](../../requisitos/ESPECIFICACAO_CASOS_DE_USO.md) |
 

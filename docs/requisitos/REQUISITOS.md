@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | DOC-002 |
 | Data | 2026-12-29 |
-| Versão do documento | 1.1.0 |
+| Versão do documento | 1.2.0 |
 | Responsável | @pedroh288 |
 | Estado | Proposto; aguarda revisão humana |
 | Fontes | [Visão geral](VISAO_GERAL.md), [Regras de negócio](REGRAS_DE_NEGOCIO.md) |
@@ -32,6 +32,7 @@ As classificações estão definidas na [Visão geral](VISAO_GERAL.md#4-como-ler
 | RF-015 | O sistema deve permitir realizar, interromper, retomar e finalizar um simulado. | Realização confirmada; interrupção e retomada propostas | RN-017, RN-018 |
 | RF-016 | O sistema deve permitir consultar o resultado de quizzes e simulados realizados. | Confirmada (ADR-004) | RN-018, RN-019 |
 | RF-017 | O sistema deve mostrar o desempenho básico: total de tentativas, acertos, erros e aproveitamento. | Confirmada | RN-019 |
+| RF-018 | O sistema deve aceitar os comandos `/ajuda`, `/status` e `/versão` em qualquer pergunta, sem interromper o que está em andamento. | Confirmada; aceitar em qualquer pergunta é proposta | — |
 
 ## 2. Requisitos funcionais futuros
 
@@ -70,3 +71,4 @@ Metas numéricas, como tempo de resposta e volume de dados, não foram definidas
 |---|---|---|
 | 1.0.0 | 2026-12-29 | Criação do documento. |
 | 1.1.0 | 2026-12-29 | ADR-003 e ADR-004 aprovados. |
+| 1.2.0 | 2026-12-30 | RF-018, comandos com barra. |
