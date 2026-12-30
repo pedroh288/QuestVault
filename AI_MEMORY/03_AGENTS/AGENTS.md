@@ -10,6 +10,8 @@ Estas regras são independentes de fornecedor e prevalecem sobre complementos es
 6. Ao descobrir algo importante, registre uma descoberta ou sessão; decisões duradouras vão para o ADR oficial.
 7. Não registre segredos, credenciais ou dados pessoais desnecessários.
 8. Ao finalizar, produza resumo, arquivos alterados, validações, limitações e próximos passos. Atualizações de memória relevantes exigem revisão humana.
+9. Após cada tarefa e execução de tarefas, atualize os documentos da pasta `AI_MEMORY`. Quando definido o lançamento da versão, atualize o `CHANSELOG`.
+10. Continue atualizando os commits seguindo o padrão até agora.
 
 ## Regras específicas do QuestVault
 
