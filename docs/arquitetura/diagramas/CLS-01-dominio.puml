@@ -1,0 +1,100 @@
+@startuml CLS-01-dominio
+!include _estilo.iuml
+title CLS-01 — Modelo conceitual do domínio
+hide methods
+skinparam classAttributeIconSize 0
+
+class Materia {
+  id : Inteiro {id}
+  nome : Texto {único}
+}
+class Conteudo {
+  id : Inteiro {id}
+  nome : Texto {único na matéria}
+}
+class Questao {
+  id : Inteiro {id}
+  enunciado : Texto
+  dificuldade : Dificuldade
+  tipo : TipoQuestao
+  resolucao : Texto [0..1]
+  fonte : Texto [0..1]
+  prova : Texto [0..1]
+  ano : Inteiro [0..1]
+  especificacao : Texto [0..1]
+  criadaEm : DataHora
+}
+class Alternativa {
+  id : Inteiro {id}
+  letra : Texto {única na questão}
+  texto : Texto
+  correta : Booleano
+}
+class Tentativa {
+  id : Inteiro {id}
+  resposta : Texto [0..1]
+  acertou : Booleano
+  tiposErro : TipoErro [0..*] {sem repetição}
+  observacao : Texto [0..1]
+  respondidaEm : DataHora
+}
+class Simulado {
+  id : Inteiro {id}
+  nome : Texto
+  modo : ModoSimulado
+  criadoEm : DataHora
+  finalizadoEm : DataHora [0..1]
+}
+class SimuladoQuestao {
+  id : Inteiro {id}
+  ordem : Inteiro {única no simulado}
+}
+
+enum Dificuldade {
+  1 - Muito fácil
+  2 - Fácil
+  3 - Médio
+  4 - Difícil
+  5 - Muito difícil
+}
+enum TipoQuestao {
+  Múltipla escolha
+  Verdadeiro ou falso
+}
+enum TipoErro {
+  Conceito
+  Fórmula
+  Cálculo
+  Interpretação
+  Atenção
+  Estratégia
+  Chute
+}
+enum ModoSimulado {
+  {field} Treino (quiz)
+  Simulado
+}
+
+Materia "1" -- "0..*" Conteudo : organiza >
+Conteudo "1" -- "0..*" Questao : classifica >
+Questao "1" *-- "0..*" Alternativa : oferece >
+Questao "1" -- "0..*" Tentativa : recebe >
+Simulado "1" *-- "1..*" SimuladoQuestao : contém >
+Questao "1" -- "0..*" SimuladoQuestao : participa >
+SimuladoQuestao "0..1" .. "0..1" Tentativa : (proposto)\nrespondida por >
+
+Questao ..> Dificuldade
+Questao ..> TipoQuestao
+Tentativa ..> TipoErro
+Simulado ..> ModoSimulado
+
+note right of Alternativa
+  RN-007 (proposta): questão objetiva
+  tem ao menos duas alternativas e
+  exatamente uma correta (o gabarito).
+end note
+note bottom of Tentativa
+  tiposErro só é preenchido
+  quando acertou = falso (RN-012).
+end note
+@enduml
