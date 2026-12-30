@@ -1,0 +1,24 @@
+@startuml EST-02-simulado
+!include _estilo.iuml
+title EST-02 — Ciclo de vida do simulado e do quiz
+hide empty description
+state "Criado" as criado
+criado : nenhuma questão respondida
+state "Em andamento" as andamento
+andamento : ao menos uma resposta e sem data de finalização
+state "Finalizado" as finalizado
+finalizado : com data de finalização
+
+[*] --> criado : criar com ao menos uma questão
+criado --> andamento : responder à primeira questão
+andamento --> andamento : responder, interromper ou retomar
+criado --> finalizado : finalizar em branco\n[modo simulado]
+andamento --> finalizado : finalizar
+finalizado --> finalizado : consultar resultado\nou classificar erros
+finalizado --> [*]
+
+note bottom of finalizado
+  Não recebe novas respostas (RN-018, proposta).
+  Cancelamento e limite de tempo: pendentes (DP-07).
+end note
+@enduml

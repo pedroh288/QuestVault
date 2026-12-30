@@ -1,0 +1,20 @@
+@startuml EST-01-questao
+!include _estilo.iuml
+title EST-01 — Ciclo de vida da questão (estados derivados)
+hide empty description
+state "Sem uso" as livre
+livre : sem tentativas e fora de simulados
+state "Em uso" as uso
+uso : com tentativa ou presente em simulado
+
+[*] --> livre : cadastrar questão e alternativas
+livre --> livre : editar
+livre --> uso : responder ou incluir\nem quiz/simulado
+uso --> uso : nova tentativa ou nova inclusão
+livre --> [*] : excluir
+
+note bottom of uso
+  Exclusão recusada (RN-015).
+  Edição com histórico: pendente (DP-08).
+end note
+@enduml
